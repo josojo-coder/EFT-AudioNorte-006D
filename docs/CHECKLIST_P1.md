@@ -26,7 +26,7 @@ defensa técnica y para que el participante 2 integre su trabajo.
 
 ## Puntos para la defensa EA3
 
-- MER con tabla base `orden_audio` y subtablas `grabacion`/`mezcla` (1:1) para representar la herencia.
+- MER con tabla principal `orden_audio`, catálogo `tipo_orden` y tabla relacionada `artista`.
 - `artista_id` es FK obligatoria; el artista se registra en la misma transacción si aún no existe.
 - El DAO usa `PreparedStatement`, verifica filas afectadas y cierra `Connection`, `PreparedStatement` y `ResultSet`.
 - El Repository depende de la interfaz `OrdenAudioDAO`; el controlador solo verá `OrdenAudioRepository`.

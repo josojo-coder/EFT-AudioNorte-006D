@@ -28,6 +28,16 @@ src/main/resources/             Configuración y vistas FXML (P2)
 src/test/java/                  Pruebas de modelo sin frameworks externos
 ```
 
+## Base de datos
+
+El esquema usa el patrón de **tabla principal + catálogo de tipos**:
+
+- `tipo_orden`: catálogo con `Grabacion` (id 1) y `Mezcla` (id 2).
+- `artista`: entidad relacionada; cada solicitud pertenece a un artista.
+- `orden_audio`: tabla principal con los datos comunes, `tipo_id` y los campos
+  propios de cada subtipo (`pistas`/`formato` o `genero`/`entrega`), en `NULL`
+  cuando no corresponden.
+
 ## Puesta en marcha
 
 1. Abrir la carpeta del proyecto en IntelliJ IDEA y sincronizar Maven.

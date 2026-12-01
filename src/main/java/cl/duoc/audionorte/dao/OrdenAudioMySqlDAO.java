@@ -16,26 +16,28 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 /**
- * Implementación MySQL del contrato DAO. Todas las sentencias usan
- * PreparedStatement y los recursos se cierran con try-with-resources.
+ * Implementación MySQL del contrato DAO. Usa una tabla principal
+ * ({@code orden_audio}) con un catálogo de tipos ({@code tipo_orden});
+ * los campos propios de cada subtipo se guardan en la misma fila y quedan
+ * en NULL cuando no corresponden.
  */
 public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
 
     private static final String SELECT_BASE = """
             SELECT o.id_orden, o.codigo, o.descripcion, o.cantidad_sesiones,
-                   o.estado, o.tipo,
+                   o.estado, o.pistas, o.formato, o.genero, o.entrega,
+                   t.nombre AS tipo,
                    a.id_artista, a.codigo AS artista_codigo,
-                   a.nombre AS artista_nombre, a.correo AS artista_correo,
-                   g.pistas, g.formato, m.genero, m.entrega
+                   a.nombre AS artista_nombre, a.correo AS artista_correo
             FROM orden_audio o
             INNER JOIN artista a ON a.id_artista = o.artista_id
-            LEFT JOIN grabacion g ON g.id_orden = o.id_orden
-            LEFT JOIN mezcla m ON m.id_orden = o.id_orden
+            INNER JOIN tipo_orden t ON t.id_tipo = o.tipo_id
             """;
 
     @Override
@@ -112,7 +114,6 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
                             "El artista asociado no existe (id " + artista.getId() + ").");
                 }
                 orden.setId(insertarOrden(conexion, orden));
-                insertarSubtipo(conexion, orden);
                 conexion.commit();
             } catch (SQLException e) {
                 rollback(conexion);
@@ -134,7 +135,8 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
     public void actualizar(OrdenAudio orden) {
         String sql = """
                 UPDATE orden_audio
-                SET descripcion = ?, cantidad_sesiones = ?, estado = ?, artista_id = ?
+                SET descripcion = ?, cantidad_sesiones = ?, estado = ?, artista_id = ?,
+                    tipo_id = ?, pistas = ?, formato = ?, genero = ?, entrega = ?
                 WHERE id_orden = ?
                 """;
         try (Connection conexion = DatabaseConnection.getConnection()) {
@@ -145,12 +147,13 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
                 ps.setInt(2, orden.getCantidadSesiones());
                 ps.setString(3, orden.getEstado().getEtiqueta());
                 ps.setInt(4, orden.getArtista().getId());
-                ps.setInt(5, orden.getId());
+                ps.setInt(5, obtenerTipoId(conexion, orden.getTipo()));
+                escribirCamposTipo(ps, orden, 6);
+                ps.setInt(10, orden.getId());
                 if (ps.executeUpdate() != 1) {
                     throw new PersistenciaException(
                             "No existe la solicitud con id " + orden.getId() + ".");
                 }
-                actualizarSubtipo(conexion, orden);
                 conexion.commit();
             } catch (SQLException e) {
                 rollback(conexion);
@@ -198,17 +201,25 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
 
             if ("Grabacion".equals(tipo)) {
                 int pistas = rs.getInt("pistas");
-                if (rs.wasNull()) {
+                boolean pistasNulas = rs.wasNull();
+                String formatoValor = rs.getString("formato");
+                if (pistasNulas || formatoValor == null) {
                     throw new PersistenciaException(
-                            "La grabación " + codigo + " no tiene fila en la tabla grabacion.");
+                            "La grabación " + codigo + " no tiene pistas o formato informados.");
                 }
-                Formato formato = Formato.desde(rs.getString("formato"));
+                Formato formato = Formato.desde(formatoValor);
                 return new Grabacion(id, codigo, descripcion, sesiones, estado,
                         artista, pistas, formato);
             }
             if ("Mezcla".equals(tipo)) {
-                Genero genero = Genero.desde(rs.getString("genero"));
-                Entrega entrega = Entrega.desde(rs.getString("entrega"));
+                String generoValor = rs.getString("genero");
+                String entregaValor = rs.getString("entrega");
+                if (generoValor == null || entregaValor == null) {
+                    throw new PersistenciaException(
+                            "La mezcla " + codigo + " no tiene género o entrega informados.");
+                }
+                Genero genero = Genero.desde(generoValor);
+                Entrega entrega = Entrega.desde(entregaValor);
                 return new Mezcla(id, codigo, descripcion, sesiones, estado,
                         artista, genero, entrega);
             }
@@ -255,8 +266,9 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
     private int insertarOrden(Connection conexion, OrdenAudio orden) throws SQLException {
         String sql = """
                 INSERT INTO orden_audio
-                (codigo, descripcion, cantidad_sesiones, estado, tipo, artista_id)
-                VALUES (?, ?, ?, ?, ?, ?)
+                (codigo, descripcion, cantidad_sesiones, estado, artista_id, tipo_id,
+                 pistas, formato, genero, entrega)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
         try (PreparedStatement ps = conexion.prepareStatement(
                 sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -264,8 +276,9 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
             ps.setString(2, orden.getDescripcion());
             ps.setInt(3, orden.getCantidadSesiones());
             ps.setString(4, orden.getEstado().getEtiqueta());
-            ps.setString(5, orden.getTipo());
-            ps.setInt(6, orden.getArtista().getId());
+            ps.setInt(5, orden.getArtista().getId());
+            ps.setInt(6, obtenerTipoId(conexion, orden.getTipo()));
+            escribirCamposTipo(ps, orden, 7);
             if (ps.executeUpdate() != 1) {
                 throw new PersistenciaException(
                         "No se pudo insertar la solicitud " + orden.getCodigo() + ".");
@@ -279,58 +292,38 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
         throw new PersistenciaException("No se obtuvo el id de la solicitud insertada.");
     }
 
-    private void insertarSubtipo(Connection conexion, OrdenAudio orden) throws SQLException {
+    /** Escribe pistas/formato o genero/entrega, dejando en NULL los del otro tipo. */
+    private void escribirCamposTipo(PreparedStatement ps, OrdenAudio orden, int inicio)
+            throws SQLException {
         if (orden instanceof Grabacion grabacion) {
-            String sql = "INSERT INTO grabacion (id_orden, pistas, formato) VALUES (?, ?, ?)";
-            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-                ps.setInt(1, orden.getId());
-                ps.setInt(2, grabacion.getPistas());
-                ps.setString(3, grabacion.getFormato().getValorBd());
-                verificarUnaFila(ps.executeUpdate(),
-                        "No se pudo guardar el detalle de la grabación.");
-            }
+            ps.setInt(inicio, grabacion.getPistas());
+            ps.setString(inicio + 1, grabacion.getFormato().getValorBd());
+            ps.setNull(inicio + 2, Types.VARCHAR);
+            ps.setNull(inicio + 3, Types.VARCHAR);
             return;
         }
         if (orden instanceof Mezcla mezcla) {
-            String sql = "INSERT INTO mezcla (id_orden, genero, entrega) VALUES (?, ?, ?)";
-            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-                ps.setInt(1, orden.getId());
-                ps.setString(2, mezcla.getGenero().getValorBd());
-                ps.setString(3, mezcla.getEntrega().getValorBd());
-                verificarUnaFila(ps.executeUpdate(),
-                        "No se pudo guardar el detalle de la mezcla.");
-            }
+            ps.setNull(inicio, Types.INTEGER);
+            ps.setNull(inicio + 1, Types.VARCHAR);
+            ps.setString(inicio + 2, mezcla.getGenero().getValorBd());
+            ps.setString(inicio + 3, mezcla.getEntrega().getValorBd());
             return;
         }
         throw new PersistenciaException("Subtipo de solicitud no soportado.");
     }
 
-    private void actualizarSubtipo(Connection conexion, OrdenAudio orden) throws SQLException {
-        if (orden instanceof Grabacion grabacion) {
-            String sql = "UPDATE grabacion SET pistas = ?, formato = ? WHERE id_orden = ?";
-            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-                ps.setInt(1, grabacion.getPistas());
-                ps.setString(2, grabacion.getFormato().getValorBd());
-                ps.setInt(3, orden.getId());
-                if (ps.executeUpdate() == 0) {
-                    insertarSubtipo(conexion, orden);
+    private int obtenerTipoId(Connection conexion, String tipo) throws SQLException {
+        String sql = "SELECT id_tipo FROM tipo_orden WHERE nombre = ?";
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, tipo);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
                 }
             }
-            return;
         }
-        if (orden instanceof Mezcla mezcla) {
-            String sql = "UPDATE mezcla SET genero = ?, entrega = ? WHERE id_orden = ?";
-            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-                ps.setString(1, mezcla.getGenero().getValorBd());
-                ps.setString(2, mezcla.getEntrega().getValorBd());
-                ps.setInt(3, orden.getId());
-                if (ps.executeUpdate() == 0) {
-                    insertarSubtipo(conexion, orden);
-                }
-            }
-            return;
-        }
-        throw new PersistenciaException("Subtipo de solicitud no soportado.");
+        throw new PersistenciaException(
+                "El tipo '" + tipo + "' no está registrado en tipo_orden.");
     }
 
     private boolean existeArtista(Connection conexion, int idArtista) throws SQLException {
@@ -340,12 +333,6 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next();
             }
-        }
-    }
-
-    private void verificarUnaFila(int filas, String mensaje) {
-        if (filas != 1) {
-            throw new PersistenciaException(mensaje);
         }
     }
 

@@ -2,44 +2,45 @@
 USE audionorte;
 
 -- 1. Conteo por tipo y estado
-SELECT tipo, estado, COUNT(*) AS total
-FROM orden_audio
-GROUP BY tipo, estado
-ORDER BY tipo, estado;
+SELECT t.nombre AS tipo, o.estado, COUNT(*) AS total
+FROM orden_audio o
+INNER JOIN tipo_orden t ON t.id_tipo = o.tipo_id
+GROUP BY t.nombre, o.estado
+ORDER BY t.nombre, o.estado;
 
 -- 2. Valor calculado en SQL para contrastar con la aplicación
 SELECT
     o.codigo,
-    o.tipo,
+    t.nombre AS tipo,
     a.nombre AS artista,
     o.estado,
-    CASE o.tipo
-        WHEN 'Grabacion' THEN o.cantidad_sesiones * g.pistas
-            * CASE g.formato WHEN 'mono' THEN 50 ELSE 150 END
+    CASE t.nombre
+        WHEN 'Grabacion' THEN o.cantidad_sesiones * o.pistas
+            * CASE o.formato WHEN 'mono' THEN 50 ELSE 150 END
         WHEN 'Mezcla' THEN o.cantidad_sesiones
-            * (CASE m.genero WHEN 'voz' THEN 2000 ELSE 3500 END
-               + CASE m.entrega WHEN 'digital' THEN 0 ELSE 500 END)
+            * (CASE o.genero WHEN 'voz' THEN 2000 ELSE 3500 END
+               + CASE o.entrega WHEN 'digital' THEN 0 ELSE 500 END)
     END AS valor_calculado
 FROM orden_audio o
+INNER JOIN tipo_orden t ON t.id_tipo = o.tipo_id
 INNER JOIN artista a ON a.id_artista = o.artista_id
-LEFT JOIN grabacion g ON g.id_orden = o.id_orden
-LEFT JOIN mezcla m ON m.id_orden = o.id_orden
 ORDER BY o.codigo;
 
--- 3. Verificar que no haya códigos duplicados ni huérfanos
+-- 3. Verificar que no haya códigos duplicados
 SELECT codigo, COUNT(*) AS repeticiones
 FROM orden_audio
 GROUP BY codigo
 HAVING COUNT(*) > 1;
 
-SELECT o.codigo
-FROM orden_audio o
-LEFT JOIN grabacion g ON g.id_orden = o.id_orden
-LEFT JOIN mezcla m ON m.id_orden = o.id_orden
-WHERE (o.tipo = 'Grabacion' AND g.id_orden IS NULL)
-   OR (o.tipo = 'Mezcla' AND m.id_orden IS NULL);
+-- 4. Verificar coherencia entre tipo_id y los campos propios
+SELECT codigo, tipo_id, pistas, formato, genero, entrega
+FROM orden_audio
+WHERE (tipo_id = 1 AND (pistas IS NULL OR formato IS NULL
+        OR genero IS NOT NULL OR entrega IS NOT NULL))
+   OR (tipo_id = 2 AND (genero IS NULL OR entrega IS NULL
+        OR pistas IS NOT NULL OR formato IS NOT NULL));
 
--- 4. Estado de las solicitudes finalizadas (deben quedar bloqueadas en la app)
+-- 5. Estado de las solicitudes finalizadas (deben quedar bloqueadas en la app)
 SELECT codigo, estado
 FROM orden_audio
 WHERE estado = 'Finalizada';

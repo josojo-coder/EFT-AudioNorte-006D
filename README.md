@@ -3,6 +3,17 @@
 Sistema de gestión de estudio de producción sonora. Caso 04, variantes **R1** e **I1**.
 Evaluación Final Transversal 2026-2, sección 006D, modalidad parejas.
 
+## Datos del equipo
+
+| Campo | Dato |
+|---|---|
+| Grupo | G05 |
+| Sección | 006D |
+| Sesión | 006 |
+| Caso asignado | 04 – AudioNorte |
+| Integrantes | José Sojo, Benjamin Rojas |
+| Correo institucional | jo.sojo@duocuc.cl, benj.rojasl@duocuc.cl |
+
 ## Stack
 
 - Java 21 (compilado con `maven.compiler.release=21`)

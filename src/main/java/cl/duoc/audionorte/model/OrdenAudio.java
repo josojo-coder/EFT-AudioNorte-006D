@@ -2,6 +2,7 @@ package cl.duoc.audionorte.model;
 
 import cl.duoc.audionorte.exception.ValidacionException;
 
+import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
@@ -9,7 +10,7 @@ import java.util.regex.Pattern;
  * Elemento principal del negocio. Clase abstracta con los datos comunes de una
  * solicitud de producción sonora. El valor se calcula de forma polimórfica.
  */
-public abstract class OrdenAudio {
+public abstract class OrdenAudio implements Resumible {
 
     public static final String PATRON_CODIGO = "^AUD-\\d{4}$";
     public static final int MIN_SESIONES = 1;
@@ -137,6 +138,11 @@ public abstract class OrdenAudio {
 
     /** Calcula el costo total en pesos chilenos según las reglas del subtipo. */
     public abstract double calcularValor();
+
+    /** Formato monetario chileno reutilizado por los resúmenes de los subtipos. */
+    protected final String valorEnPesos() {
+        return String.format(Locale.of("es", "CL"), "$%,.0f", calcularValor());
+    }
 
     @Override
     public boolean equals(Object otro) {

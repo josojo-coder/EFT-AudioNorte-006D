@@ -55,6 +55,16 @@ public class Mezcla extends OrdenAudio {
     }
 
     @Override
+    public String obtenerResumen() {
+        return getTipo() + " " + getCodigo() + " · " + getDescripcion()
+                + " · " + getCantidadSesiones() + " sesión(es)"
+                + " · " + genero.getEtiqueta() + " + " + entrega.getEtiqueta()
+                + " · Artista: " + getArtista().getNombre()
+                + " · Estado: " + getEstado().getEtiqueta()
+                + " · Total: " + valorEnPesos();
+    }
+
+    @Override
     public String toString() {
         return super.toString() + " · " + genero.getEtiqueta()
                 + " · " + entrega.getEtiqueta();

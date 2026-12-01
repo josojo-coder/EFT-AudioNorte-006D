@@ -2,14 +2,11 @@ package cl.duoc.audionorte.model;
 
 import cl.duoc.audionorte.exception.ValidacionException;
 
+import java.text.Normalizer;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
-/**
- * Elemento principal del negocio. Clase abstracta con los datos comunes de una
- * solicitud de producción sonora. El valor se calcula de forma polimórfica.
- */
 public abstract class OrdenAudio implements Resumible {
 
     public static final String PATRON_CODIGO = "^AUD-\\d{4}$";
@@ -17,24 +14,26 @@ public abstract class OrdenAudio implements Resumible {
     public static final int MAX_SESIONES = 100;
     public static final int MAX_DESCRIPCION = 200;
 
+    public static final String PENDIENTE = "Pendiente";
+    public static final String EN_PROCESO = "En proceso";
+    public static final String FINALIZADA = "Finalizada";
+
     private static final Pattern CODIGO = Pattern.compile(PATRON_CODIGO);
 
     private int id;
     private final String codigo;
     private String descripcion;
     private int cantidadSesiones;
-    private Estado estado;
+    private String estado;
     private Artista artista;
 
-    /** Constructor para solicitudes nuevas: siempre inician en Pendiente. */
     protected OrdenAudio(int id, String codigo, String descripcion,
                          int cantidadSesiones, Artista artista) {
-        this(id, codigo, descripcion, cantidadSesiones, Estado.PENDIENTE, artista);
+        this(id, codigo, descripcion, cantidadSesiones, PENDIENTE, artista);
     }
 
-    /** Constructor completo, utilizado al reconstruir registros desde la base de datos. */
     protected OrdenAudio(int id, String codigo, String descripcion,
-                         int cantidadSesiones, Estado estado, Artista artista) {
+                         int cantidadSesiones, String estado, Artista artista) {
         if (id < 0) {
             throw new ValidacionException("El identificador de la solicitud no puede ser negativo.");
         }
@@ -42,7 +41,7 @@ public abstract class OrdenAudio implements Resumible {
             throw new ValidacionException(
                     "El código de la solicitud debe tener el formato AUD-0000.");
         }
-        if (estado == null) {
+        if (estado == null || estado.isBlank()) {
             throw new ValidacionException("El estado de la solicitud es obligatorio.");
         }
         if (artista == null) {
@@ -52,12 +51,53 @@ public abstract class OrdenAudio implements Resumible {
         this.codigo = codigo.trim();
         setDescripcion(descripcion);
         setCantidadSesiones(cantidadSesiones);
-        this.estado = estado;
+        this.estado = estadoDesde(estado);
         this.artista = artista;
     }
 
     public static boolean codigoValido(String codigo) {
         return codigo != null && CODIGO.matcher(codigo.trim()).matches();
+    }
+
+    public static String estadoDesde(String valor) {
+        if (valor == null || valor.isBlank()) {
+            throw new ValidacionException("El estado es obligatorio.");
+        }
+        String normalizado = normalizar(valor);
+        if (normalizado.equals(normalizar(PENDIENTE))) {
+            return PENDIENTE;
+        }
+        if (normalizado.equals(normalizar(EN_PROCESO))) {
+            return EN_PROCESO;
+        }
+        if (normalizado.equals(normalizar(FINALIZADA))) {
+            return FINALIZADA;
+        }
+        throw new ValidacionException("Estado no reconocido: " + valor);
+    }
+
+    public static boolean estadoEsFinal(String estado) {
+        return FINALIZADA.equals(estado);
+    }
+
+    public static String estadoSiguiente(String estado) {
+        if (PENDIENTE.equals(estado)) {
+            return EN_PROCESO;
+        }
+        if (EN_PROCESO.equals(estado)) {
+            return FINALIZADA;
+        }
+        throw new ValidacionException(
+                "La solicitud está finalizada y no puede avanzar de estado.");
+    }
+
+    protected static String normalizar(String valor) {
+        if (valor == null) {
+            return "";
+        }
+        return Normalizer.normalize(valor.trim(), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")
+                .toLowerCase(Locale.ROOT);
     }
 
     public int getId() {
@@ -71,7 +111,6 @@ public abstract class OrdenAudio implements Resumible {
         this.id = id;
     }
 
-    /** El código es inmutable después del registro: no existe setter. */
     public String getCodigo() {
         return codigo;
     }
@@ -105,21 +144,20 @@ public abstract class OrdenAudio implements Resumible {
         this.cantidadSesiones = cantidadSesiones;
     }
 
-    public Estado getEstado() {
+    public String getEstado() {
         return estado;
     }
 
-    /** Aplica R1: solo permite avanzar al estado siguiente y bloquea las finalizadas. */
     public void avanzarEstado() {
-        if (estado.esFinal()) {
+        if (estadoEsFinal(estado)) {
             throw new ValidacionException(
                     "La solicitud " + codigo + " está finalizada y no puede cambiar de estado.");
         }
-        this.estado = estado.siguiente();
+        this.estado = estadoSiguiente(estado);
     }
 
     public boolean esFinalizada() {
-        return estado.esFinal();
+        return estadoEsFinal(estado);
     }
 
     public Artista getArtista() {
@@ -133,13 +171,10 @@ public abstract class OrdenAudio implements Resumible {
         this.artista = artista;
     }
 
-    /** Nombre del subtipo: Grabacion o Mezcla. */
     public abstract String getTipo();
 
-    /** Calcula el costo total en pesos chilenos según las reglas del subtipo. */
     public abstract double calcularValor();
 
-    /** Formato monetario chileno reutilizado por los resúmenes de los subtipos. */
     protected final String valorEnPesos() {
         return String.format(Locale.of("es", "CL"), "$%,.0f", calcularValor());
     }
@@ -163,6 +198,6 @@ public abstract class OrdenAudio implements Resumible {
     @Override
     public String toString() {
         return getTipo() + " " + codigo + " · " + descripcion
-                + " · " + estado.getEtiqueta();
+                + " · " + estado;
     }
 }

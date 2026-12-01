@@ -7,10 +7,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/**
- * Punto de entrada JavaFX de AudioNorte.
- * La vista principal y sus controladores se incorporan en las tareas del participante 2.
- */
 public class App extends Application {
 
     private static final String VISTA_PRINCIPAL =

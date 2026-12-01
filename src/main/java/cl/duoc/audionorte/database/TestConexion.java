@@ -2,7 +2,6 @@ package cl.duoc.audionorte.database;
 
 import java.sql.SQLException;
 
-/** Prueba manual de conexión. Ejecutar antes de usar la aplicación. */
 public final class TestConexion {
 
     private TestConexion() {

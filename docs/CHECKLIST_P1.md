@@ -8,9 +8,9 @@ defensa técnica y para que el participante 2 integre su trabajo.
 | T1. Repositorio y lineamientos | `.gitignore`, `README.md` | Historial de commits y ramas. |
 | T2. Maven y JavaFX | `pom.xml`, `module-info.java`, `App.java`, `Launcher.java` | `mvn clean package` genera el JAR. |
 | T3. MER y SQL | `docs/MER.md`, `sql/01_crear_bd_y_datos.sql` | Ejecutar el script en MySQL y revisar el diagrama. |
-| T4. Artista y OrdenAudio | `model/Artista.java`, `model/OrdenAudio.java`, `model/Estado.java` | Encapsulamiento, código inmutable y validaciones. |
-| T5. Subtipos y cálculo | `model/Grabacion.java`, `model/Mezcla.java`, enums de tarifas | Ejemplos $3.000 y $12.000. |
-| T6. Resumible y sobrecarga | `model/Resumible.java`, `obtenerResumen()`, `model/Busqueda.java` | Dos sobrecargas de `coincide(...)`. |
+| T4. Artista y OrdenAudio | `model/Artista.java`, `model/OrdenAudio.java` (estados y validaciones) | Encapsulamiento, código inmutable y validaciones. |
+| T5. Subtipos y cálculo | `model/Grabacion.java`, `model/Mezcla.java` (tarifas y opciones) | Ejemplos $3.000 y $12.000. |
+| T6. Resumible y sobrecarga | `model/Resumible.java`, `obtenerResumen()`, `repository/OrdenAudioRepository.java` | Dos sobrecargas de `buscar(...)`. |
 | T7. Conexión JDBC | `database/DatabaseConnection.java`, `config/bd.properties` | Ejecutar `TestConexion`. |
 | T8. DAO MySQL | `dao/OrdenAudioDAO.java`, `dao/OrdenAudioMySqlDAO.java` | CRUD con `PreparedStatement`, transacciones y cierre de recursos. |
 | T9. Repository y R1 | `repository/OrdenAudioRepository.java` | Avance secuencial y bloqueo de finalizadas. |

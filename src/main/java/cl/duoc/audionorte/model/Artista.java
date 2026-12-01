@@ -5,7 +5,6 @@ import cl.duoc.audionorte.exception.ValidacionException;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
-/** Artista solicitante. Código único ENT-0000, nombre y correo ficticios obligatorios. */
 public class Artista {
 
     public static final String PATRON_CODIGO = "^ENT-\\d{4}$";

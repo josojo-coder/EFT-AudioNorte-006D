@@ -7,11 +7,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/**
- * Conexión JDBC centralizada. Los parámetros se leen de
- * {@code /cl/duoc/audionorte/config/bd.properties}; si el archivo no existe
- * se usan valores locales por defecto.
- */
 public final class DatabaseConnection {
 
     private static final String RUTA_CONFIG = "/cl/duoc/audionorte/config/bd.properties";
@@ -23,7 +18,6 @@ public final class DatabaseConnection {
     private static final Properties CONFIG = cargarConfiguracion();
 
     private DatabaseConnection() {
-        // Clase utilitaria: no se instancia.
     }
 
     public static Connection getConnection() throws SQLException {
@@ -40,7 +34,6 @@ public final class DatabaseConnection {
         }
     }
 
-    /** Abre y cierra una conexión de prueba. Devuelve true si el servidor responde. */
     public static boolean probarConexion() throws SQLException {
         try (Connection conexion = getConnection()) {
             return conexion.isValid(3);

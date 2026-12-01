@@ -30,7 +30,7 @@ docs/MER.md                     Modelo entidad-relación y normalización
 sql/                            Script de creación, datos ficticios y verificación
 src/main/java/cl/duoc/audionorte/
   App.java / Launcher.java      Arranque JavaFX
-  model/                        Artista, OrdenAudio, Grabacion, Mezcla, enums
+  model/                        Artista, OrdenAudio, Grabacion, Mezcla, Resumible
   dao/                          Contrato DAO e implementación MySQL
   repository/                   Fachada de negocio e inyección del DAO
   database/                     Conexión JDBC centralizada

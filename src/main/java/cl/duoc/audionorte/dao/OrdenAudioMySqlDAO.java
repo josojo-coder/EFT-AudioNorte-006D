@@ -3,10 +3,6 @@ package cl.duoc.audionorte.dao;
 import cl.duoc.audionorte.database.DatabaseConnection;
 import cl.duoc.audionorte.exception.ValidacionException;
 import cl.duoc.audionorte.model.Artista;
-import cl.duoc.audionorte.model.Entrega;
-import cl.duoc.audionorte.model.Estado;
-import cl.duoc.audionorte.model.Formato;
-import cl.duoc.audionorte.model.Genero;
 import cl.duoc.audionorte.model.Grabacion;
 import cl.duoc.audionorte.model.Mezcla;
 import cl.duoc.audionorte.model.OrdenAudio;
@@ -21,12 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Implementación MySQL del contrato DAO. Usa una tabla principal
- * ({@code orden_audio}) con un catálogo de tipos ({@code tipo_orden});
- * los campos propios de cada subtipo se guardan en la misma fila y quedan
- * en NULL cuando no corresponden.
- */
 public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
 
     private static final String SELECT_BASE = """
@@ -145,7 +135,7 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {
                 ps.setString(1, orden.getDescripcion());
                 ps.setInt(2, orden.getCantidadSesiones());
-                ps.setString(3, orden.getEstado().getEtiqueta());
+                ps.setString(3, orden.getEstado());
                 ps.setInt(4, orden.getArtista().getId());
                 ps.setInt(5, obtenerTipoId(conexion, orden.getTipo()));
                 escribirCamposTipo(ps, orden, 6);
@@ -196,7 +186,7 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
             int id = rs.getInt("id_orden");
             String descripcion = rs.getString("descripcion");
             int sesiones = rs.getInt("cantidad_sesiones");
-            Estado estado = Estado.desde(rs.getString("estado"));
+            String estado = OrdenAudio.estadoDesde(rs.getString("estado"));
             String tipo = rs.getString("tipo");
 
             if ("Grabacion".equals(tipo)) {
@@ -207,7 +197,7 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
                     throw new PersistenciaException(
                             "La grabación " + codigo + " no tiene pistas o formato informados.");
                 }
-                Formato formato = Formato.desde(formatoValor);
+                String formato = Grabacion.formatoDesde(formatoValor);
                 return new Grabacion(id, codigo, descripcion, sesiones, estado,
                         artista, pistas, formato);
             }
@@ -218,8 +208,8 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
                     throw new PersistenciaException(
                             "La mezcla " + codigo + " no tiene género o entrega informados.");
                 }
-                Genero genero = Genero.desde(generoValor);
-                Entrega entrega = Entrega.desde(entregaValor);
+                String genero = Mezcla.generoDesde(generoValor);
+                String entrega = Mezcla.entregaDesde(entregaValor);
                 return new Mezcla(id, codigo, descripcion, sesiones, estado,
                         artista, genero, entrega);
             }
@@ -275,7 +265,7 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
             ps.setString(1, orden.getCodigo());
             ps.setString(2, orden.getDescripcion());
             ps.setInt(3, orden.getCantidadSesiones());
-            ps.setString(4, orden.getEstado().getEtiqueta());
+            ps.setString(4, orden.getEstado());
             ps.setInt(5, orden.getArtista().getId());
             ps.setInt(6, obtenerTipoId(conexion, orden.getTipo()));
             escribirCamposTipo(ps, orden, 7);
@@ -292,12 +282,11 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
         throw new PersistenciaException("No se obtuvo el id de la solicitud insertada.");
     }
 
-    /** Escribe pistas/formato o genero/entrega, dejando en NULL los del otro tipo. */
     private void escribirCamposTipo(PreparedStatement ps, OrdenAudio orden, int inicio)
             throws SQLException {
         if (orden instanceof Grabacion grabacion) {
             ps.setInt(inicio, grabacion.getPistas());
-            ps.setString(inicio + 1, grabacion.getFormato().getValorBd());
+            ps.setString(inicio + 1, grabacion.getFormato());
             ps.setNull(inicio + 2, Types.VARCHAR);
             ps.setNull(inicio + 3, Types.VARCHAR);
             return;
@@ -305,8 +294,8 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
         if (orden instanceof Mezcla mezcla) {
             ps.setNull(inicio, Types.INTEGER);
             ps.setNull(inicio + 1, Types.VARCHAR);
-            ps.setString(inicio + 2, mezcla.getGenero().getValorBd());
-            ps.setString(inicio + 3, mezcla.getEntrega().getValorBd());
+            ps.setString(inicio + 2, mezcla.getGenero());
+            ps.setString(inicio + 3, mezcla.getEntrega());
             return;
         }
         throw new PersistenciaException("Subtipo de solicitud no soportado.");
@@ -340,7 +329,6 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
         try {
             conexion.rollback();
         } catch (SQLException ignored) {
-            // El error original es más relevante.
         }
     }
 
@@ -348,7 +336,6 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
         try {
             conexion.setAutoCommit(autoCommit);
         } catch (SQLException ignored) {
-            // La conexión se cierra de todos modos.
         }
     }
 }

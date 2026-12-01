@@ -4,6 +4,8 @@ module cl.duoc.audionorte {
     requires java.sql;
 
     exports cl.duoc.audionorte;
+    exports cl.duoc.audionorte.model;
+    exports cl.duoc.audionorte.exception;
 
     opens cl.duoc.audionorte to javafx.fxml;
 }

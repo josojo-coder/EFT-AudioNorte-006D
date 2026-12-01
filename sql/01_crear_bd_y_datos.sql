@@ -7,6 +7,9 @@ CREATE DATABASE IF NOT EXISTS audionorte
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE audionorte;
 
+-- Limpieza de versiones anteriores (incluye el esquema con subtablas)
+DROP TABLE IF EXISTS grabacion;
+DROP TABLE IF EXISTS mezcla;
 DROP TABLE IF EXISTS orden_audio;
 DROP TABLE IF EXISTS tipo_orden;
 DROP TABLE IF EXISTS artista;

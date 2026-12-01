@@ -42,19 +42,36 @@ src/test/java/                  Pruebas de modelo sin frameworks externos
 ### Participante 1 (modelo y datos)
 
 - [x] T1. Repositorio, `.gitignore` y lineamientos.
-- [ ] T2. Maven, `module-info.java` y arranque JavaFX.
-- [ ] T3. MER normalizado y script SQL.
-- [ ] T4. `Artista` y `OrdenAudio`.
-- [ ] T5. `Grabacion`, `Mezcla` y cálculo polimórfico.
-- [ ] T6. `Resumible`, resúmenes y sobrecarga de búsqueda.
-- [ ] T7. Conexión JDBC centralizada.
-- [ ] T8. DAO con CRUD parametrizado y mapeo de subtipos.
-- [ ] T9. `Repository` y regla R1.
-- [ ] T10. Pruebas de cálculos, validaciones y bloqueo R1.
+- [x] T2. Maven, `module-info.java` y arranque JavaFX.
+- [x] T3. MER normalizado y script SQL.
+- [x] T4. `Artista` y `OrdenAudio`.
+- [x] T5. `Grabacion`, `Mezcla` y cálculo polimórfico.
+- [x] T6. `Resumible`, resúmenes y sobrecarga de búsqueda.
+- [x] T7. Conexión JDBC centralizada.
+- [x] T8. DAO con CRUD parametrizado y mapeo de subtipos.
+- [x] T9. `Repository` y regla R1.
+- [x] T10. Pruebas de cálculos, validaciones y bloqueo R1.
 
 ### Participante 2 (interfaz, controladores y entrega)
 
 Pendiente: FXML, CSS, controladores, navegación, búsqueda dinámica, integración final y ZIP.
+
+## Pruebas del modelo
+
+`PruebasModelo` no requiere MySQL ni frameworks externos. Verifica los ejemplos
+de cálculo del enunciado ($3.000 y $12.000), las validaciones y el bloqueo R1.
+
+Desde IntelliJ IDEA: abrir `src/test/java/cl/duoc/audionorte/PruebasModelo.java`
+y ejecutar su método `main`.
+
+Desde PowerShell, en la raíz del proyecto:
+
+```powershell
+mvn clean test-compile
+java -cp "target\test-classes;target\classes" cl.duoc.audionorte.PruebasModelo
+```
+
+Resultado esperado: `Pruebas aprobadas: 35`, `Pruebas fallidas: 0`.
 
 ## Reglas de negocio clave
 

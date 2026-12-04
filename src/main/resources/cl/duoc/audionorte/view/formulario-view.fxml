@@ -1,353 +1,212 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
 <!--
-  AudioNorte · Tarea 12
-  Vista secundaria de registro de solicitudes (RF1 y RF6).
-
-  · Datos comunes: código, descripción, sesiones, estado y artista.
-  · El tipo (Grabación / Mezcla) decide qué panel de campos propios se habilita.
-  · El artista se selecciona de la lista o se registra en el mismo formulario.
-  · Todos los controles usados por el controlador tienen fx:id y sus acciones usan onAction.
-
-  Dependencia: #2 (modelo OrdenAudio, Grabacion, Mezcla y Artista).
-  La persistencia real (DAO/Repository/MySQL) se conecta en la tarea 16.
+  AudioNorte · Tarea 13
+  Formulario secundario de demostración.
+  Usa exactamente la misma hoja CSS que el panel principal (RF7).
 -->
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.duoc.audionorte.controller.FormularioController"
-            prefWidth="1060.0" prefHeight="860.0"
-            minWidth="900.0" minHeight="700.0"
+            stylesheets="@../css/audionorte.css"
             styleClass="raiz"
-            stylesheets="@../css/audionorte.css">
+            prefWidth="1160.0"
+            prefHeight="900.0">
 
     <top>
-        <VBox spacing="6.0" styleClass="cabecera">
-            <padding>
-                <Insets top="20.0" right="28.0" bottom="18.0" left="28.0"/>
-            </padding>
-            <children>
-                <HBox alignment="CENTER_LEFT" spacing="14.0">
-                    <children>
-                        <VBox spacing="2.0">
-                            <children>
-                                <Label text="AudioNorte" styleClass="marca"/>
-                                <Label text="Registrar solicitud de producción sonora" styleClass="subtitulo"/>
-                            </children>
-                        </VBox>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label text="DSY1102 · Tarea 12 · RF1 / RF6" styleClass="etiqueta-tarea"/>
-                    </children>
-                </HBox>
-                <Label text="Vista secundaria · completa los datos, selecciona o registra el artista y valida antes de guardar."
-                       styleClass="subtitulo" wrapText="true"/>
-            </children>
-        </VBox>
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="barra-formulario">
+            <Button text="←  Volver" styleClass="btn-fantasma" onAction="#onCancelar" />
+            <Separator orientation="VERTICAL" styleClass="separador-vertical" />
+            <VBox spacing="1.0">
+                <Label text="Nueva solicitud" styleClass="titulo-pagina" />
+                <Label text="Formulario secundario · el mismo tema CSS" styleClass="subtitulo-pagina" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="RF7 · Hoja única" styleClass="chip, chip-requisito" />
+            <Label text="I1 · Identidad AudioNorte" styleClass="chip, chip-acento" />
+        </HBox>
     </top>
 
     <center>
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-formulario">
+        <ScrollPane fitToWidth="true" styleClass="scroll-contenido">
             <content>
-                <VBox spacing="14.0">
-                    <padding>
-                        <Insets top="18.0" right="28.0" bottom="18.0" left="28.0"/>
-                    </padding>
-                    <children>
+                <HBox spacing="18.0" styleClass="formulario-layout">
+                    <padding><Insets top="22.0" right="26.0" bottom="26.0" left="26.0" /></padding>
 
-                        <!-- ==================== DATOS COMUNES ==================== -->
-                        <VBox spacing="12.0" styleClass="tarjeta">
-                            <children>
-                                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                    <children>
-                                        <Label text="Datos comunes de la solicitud" styleClass="titulo-seccion"/>
-                                        <Region HBox.hgrow="ALWAYS"/>
-                                        <Label text="RF1" styleClass="chip-requisito"/>
-                                    </children>
-                                </HBox>
+                    <VBox prefWidth="304.0" spacing="14.0" styleClass="columna-resumen">
+                        <VBox styleClass="tarjeta, resumen-card" spacing="9.0">
+                            <Label text="RESUMEN EN VIVO" styleClass="etiqueta-mini" />
+                            <Label text="Así se verá la solicitud" styleClass="titulo-seccion" wrapText="true" />
+                            <HBox spacing="8.0">
+                                <Label fx:id="lblResumenTipo" text="Sin tipo" styleClass="chip, chip-grabacion" />
+                                <Label fx:id="lblResumenSesiones" text="—" styleClass="chip, chip-suave" />
+                            </HBox>
+                            <Separator styleClass="separador-suave" />
+                            <Label text="ARTISTA" styleClass="etiqueta-mini" />
+                            <Label fx:id="lblResumenArtista" text="Sin artista" styleClass="resumen-artista"
+                                   wrapText="true" />
+                            <Label text="VALOR ESTIMADO" styleClass="etiqueta-mini" />
+                            <Label fx:id="lblValor" text="—" styleClass="valor-grande" />
+                            <Label text="El valor se calcula con las reglas del modelo: sesiones, pistas, formato, género y entrega."
+                                   styleClass="ayuda" wrapText="true" />
+                        </VBox>
 
-                                <GridPane hgap="16.0" vgap="12.0">
+                        <VBox styleClass="tarjeta, ayuda-card" spacing="7.0">
+                            <Label text="BUENAS PRÁCTICAS" styleClass="etiqueta-mini" />
+                            <Label text="• Una sola hoja de estilos para todas las vistas." styleClass="ayuda"
+                                   wrapText="true" />
+                            <Label text="• Los campos propios cambian según el tipo elegido." styleClass="ayuda"
+                                   wrapText="true" />
+                            <Label text="• Foco visible y contraste suficiente para teclado." styleClass="ayuda"
+                                   wrapText="true" />
+                            <Label text="• Los mensajes de error son descriptivos." styleClass="ayuda"
+                                   wrapText="true" />
+                        </VBox>
+
+                        <Label text="Hoja: /cl/duoc/audionorte/css/audionorte.css" styleClass="ayuda" wrapText="true" />
+                    </VBox>
+
+                    <VBox HBox.hgrow="ALWAYS" spacing="16.0">
+                        <VBox styleClass="tarjeta" spacing="12.0">
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="Datos de la solicitud" styleClass="titulo-seccion" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label text="OBLIGATORIO" styleClass="chip, chip-suave" />
+                            </HBox>
+
+                            <GridPane hgap="14.0" vgap="10.0">
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="88.0" prefWidth="96.0" />
+                                    <ColumnConstraints minWidth="170.0" prefWidth="220.0" hgrow="ALWAYS" />
+                                    <ColumnConstraints minWidth="98.0" prefWidth="112.0" />
+                                    <ColumnConstraints minWidth="150.0" prefWidth="190.0" />
+                                </columnConstraints>
+
+                                <Label text="Código" styleClass="etiqueta-campo"
+                                       GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtCodigo" promptText="AUD-0000"
+                                           GridPane.columnIndex="1" GridPane.rowIndex="0" maxWidth="Infinity" />
+                                <Label text="Tipo" styleClass="etiqueta-campo"
+                                       GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                <ComboBox fx:id="cmbTipo" promptText="Selecciona el tipo"
+                                          onAction="#onTipoCambiado" maxWidth="Infinity"
+                                          GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                <Label text="Descripción" styleClass="etiqueta-campo"
+                                       GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtDescripcion" promptText="Ej.: Sesión de baterías EP Norte"
+                                           GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                           GridPane.columnSpan="3" maxWidth="Infinity" />
+
+                                <Label text="Sesiones" styleClass="etiqueta-campo"
+                                       GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtSesiones" promptText="1–100"
+                                           GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="Infinity" />
+                                <Label text="Estado inicial" styleClass="etiqueta-campo"
+                                       GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                <ComboBox fx:id="cmbEstado" maxWidth="Infinity"
+                                          GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                            </GridPane>
+                            <Label text="Toda solicitud nueva comienza en Pendiente. El avance secuencial se trabaja en otra tarea."
+                                   styleClass="ayuda" wrapText="true" />
+                        </VBox>
+
+                        <VBox styleClass="tarjeta" spacing="10.0">
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="Artista" styleClass="titulo-seccion" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label text="ENT-0000" styleClass="chip, chip-suave" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <ComboBox fx:id="cmbArtista" promptText="Selecciona un artista"
+                                          HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                <Button fx:id="btnNuevoArtista" text="+  Nuevo artista" styleClass="btn-secundario"
+                                        onAction="#onNuevoArtista" />
+                            </HBox>
+                            <Label text="El artista debe existir o registrarse durante el ingreso (C4)."
+                                   styleClass="ayuda" wrapText="true" />
+                        </VBox>
+
+                        <VBox styleClass="tarjeta, panel-tipo" spacing="10.0">
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label fx:id="lblTituloPropio" text="Campos propios del tipo"
+                                       styleClass="titulo-seccion" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label text="RF6" styleClass="chip, chip-requisito" />
+                            </HBox>
+
+                            <VBox fx:id="panelGrabacion" styleClass="panel-propio" spacing="10.0"
+                                  visible="false" managed="false" disable="true">
+                                <Label text="GRABACIÓN" styleClass="etiqueta-mini" />
+                                <GridPane hgap="14.0" vgap="8.0">
                                     <columnConstraints>
-                                        <ColumnConstraints minWidth="150.0" prefWidth="180.0" maxWidth="220.0"/>
-                                        <ColumnConstraints hgrow="ALWAYS"/>
+                                        <ColumnConstraints minWidth="88.0" prefWidth="96.0" />
+                                        <ColumnConstraints minWidth="180.0" prefWidth="240.0" hgrow="ALWAYS" />
+                                        <ColumnConstraints minWidth="98.0" prefWidth="112.0" />
+                                        <ColumnConstraints minWidth="160.0" prefWidth="210.0" />
                                     </columnConstraints>
-
-                                    <children>
-                                        <Label text="Código *" styleClass="etiqueta-campo"
-                                               GridPane.rowIndex="0" GridPane.columnIndex="0"
-                                               GridPane.valignment="TOP"/>
-                                        <VBox spacing="3.0" GridPane.rowIndex="0" GridPane.columnIndex="1">
-                                            <children>
-                                                <TextField fx:id="txtCodigo"
-                                                           promptText="AUD-0000"
-                                                           maxWidth="Infinity"/>
-                                                <Label text="Formato AUD-0000. Único e inmutable después de guardar."
-                                                       styleClass="ayuda" wrapText="true"/>
-                                            </children>
-                                        </VBox>
-
-                                        <Label text="Descripción *" styleClass="etiqueta-campo"
-                                               GridPane.rowIndex="1" GridPane.columnIndex="0"
-                                               GridPane.valignment="TOP"/>
-                                        <TextField fx:id="txtDescripcion"
-                                                   promptText="Ej.: Maqueta de cuatro temas"
-                                                   maxWidth="Infinity"
-                                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-
-                                        <Label text="Sesiones *" styleClass="etiqueta-campo"
-                                               GridPane.rowIndex="2" GridPane.columnIndex="0"
-                                               GridPane.valignment="TOP"/>
-                                        <VBox spacing="3.0" GridPane.rowIndex="2" GridPane.columnIndex="1">
-                                            <children>
-                                                <TextField fx:id="txtSesiones"
-                                                           promptText="Cantidad entre 1 y 100"
-                                                           maxWidth="Infinity"/>
-                                                <Label text="El valor se calcula con las reglas del tipo seleccionado."
-                                                       styleClass="ayuda" wrapText="true"/>
-                                            </children>
-                                        </VBox>
-
-                                        <Label text="Estado inicial" styleClass="etiqueta-campo"
-                                               GridPane.rowIndex="3" GridPane.columnIndex="0"
-                                               GridPane.valignment="TOP"/>
-                                        <VBox spacing="3.0" GridPane.rowIndex="3" GridPane.columnIndex="1">
-                                            <children>
-                                                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" disable="true"/>
-                                                <Label text="Toda solicitud nueva comienza en Pendiente (C6)."
-                                                       styleClass="ayuda" wrapText="true"/>
-                                            </children>
-                                        </VBox>
-
-                                        <Label text="Tipo de solicitud *" styleClass="etiqueta-campo"
-                                               GridPane.rowIndex="4" GridPane.columnIndex="0"
-                                               GridPane.valignment="TOP"/>
-                                        <VBox spacing="3.0" GridPane.rowIndex="4" GridPane.columnIndex="1">
-                                            <children>
-                                                <ComboBox fx:id="cmbTipo" maxWidth="Infinity"
-                                                          promptText="Selecciona Grabación o Mezcla"
-                                                          onAction="#onTipoCambiado"/>
-                                                <Label text="Al cambiar el tipo se habilitan solo sus campos propios (RF6)."
-                                                       styleClass="ayuda" wrapText="true"/>
-                                            </children>
-                                        </VBox>
-
-                                        <Label text="Valor estimado" styleClass="etiqueta-campo"
-                                               GridPane.rowIndex="5" GridPane.columnIndex="0"
-                                               GridPane.valignment="CENTER"/>
-                                        <HBox alignment="CENTER_LEFT" spacing="10.0"
-                                              GridPane.rowIndex="5" GridPane.columnIndex="1">
-                                            <children>
-                                                <Label fx:id="lblValor" text="—" styleClass="valor"/>
-                                                <Label text="Calculado por el modelo, no editable."
-                                                       styleClass="ayuda"/>
-                                            </children>
-                                        </HBox>
-                                    </children>
+                                    <Label text="Pistas" styleClass="etiqueta-campo"
+                                           GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="txtPistas" promptText="1–500"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="0" maxWidth="Infinity" />
+                                    <Label text="Formato" styleClass="etiqueta-campo"
+                                           GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cmbFormato" promptText="Mono o Estéreo"
+                                              GridPane.columnIndex="3" GridPane.rowIndex="0" maxWidth="Infinity" />
                                 </GridPane>
-                            </children>
+                                <Label text="Pistas 1–500. Mono $50 / Estéreo $150 por pista." styleClass="ayuda"
+                                       wrapText="true" />
+                            </VBox>
+
+                            <VBox fx:id="panelMezcla" styleClass="panel-propio" spacing="10.0"
+                                  visible="false" managed="false" disable="true">
+                                <Label text="MEZCLA" styleClass="etiqueta-mini" />
+                                <GridPane hgap="14.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="88.0" prefWidth="96.0" />
+                                        <ColumnConstraints minWidth="180.0" prefWidth="240.0" hgrow="ALWAYS" />
+                                        <ColumnConstraints minWidth="98.0" prefWidth="112.0" />
+                                        <ColumnConstraints minWidth="160.0" prefWidth="210.0" />
+                                    </columnConstraints>
+                                    <Label text="Género" styleClass="etiqueta-campo"
+                                           GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cmbGenero" promptText="Voz o Instrumental"
+                                              GridPane.columnIndex="1" GridPane.rowIndex="0" maxWidth="Infinity" />
+                                    <Label text="Entrega" styleClass="etiqueta-campo"
+                                           GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cmbEntrega" promptText="Digital o Masterizada"
+                                              GridPane.columnIndex="3" GridPane.rowIndex="0" maxWidth="Infinity" />
+                                </GridPane>
+                                <Label text="Voz $2.000 / Instrumental $3.500 · Digital $0 / Masterizada $500."
+                                       styleClass="ayuda" wrapText="true" />
+                            </VBox>
                         </VBox>
 
-                        <!-- ==================== CAMPOS PROPIOS ==================== -->
-                        <HBox spacing="14.0">
-                            <children>
-                                <VBox fx:id="panelGrabacion" spacing="12.0" styleClass="tarjeta, panel-propio"
-                                      maxWidth="Infinity" HBox.hgrow="ALWAYS">
-                                    <children>
-                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                            <children>
-                                                <Label text="Campos propios · Grabación" styleClass="titulo-seccion"/>
-                                                <Region HBox.hgrow="ALWAYS"/>
-                                                <Label text="RF6" styleClass="chip-requisito"/>
-                                            </children>
-                                        </HBox>
-                                        <GridPane hgap="14.0" vgap="10.0">
-                                            <columnConstraints>
-                                                <ColumnConstraints minWidth="100.0" prefWidth="120.0"/>
-                                                <ColumnConstraints hgrow="ALWAYS"/>
-                                            </columnConstraints>
-                                            <children>
-                                                <Label text="Pistas *" styleClass="etiqueta-campo"
-                                                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                                                <VBox spacing="3.0" GridPane.rowIndex="0" GridPane.columnIndex="1">
-                                                    <children>
-                                                        <TextField fx:id="txtPistas"
-                                                                   promptText="Cantidad entre 1 y 500"
-                                                                   maxWidth="Infinity"/>
-                                                        <Label text="Solo se valida cuando el tipo es Grabación."
-                                                               styleClass="ayuda" wrapText="true"/>
-                                                    </children>
-                                                </VBox>
-
-                                                <Label text="Formato *" styleClass="etiqueta-campo"
-                                                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                                                <VBox spacing="3.0" GridPane.rowIndex="1" GridPane.columnIndex="1">
-                                                    <children>
-                                                        <ComboBox fx:id="cmbFormato" maxWidth="Infinity"
-                                                                  promptText="Mono o Estéreo"/>
-                                                        <Label text="Mono: $50 por pista · Estéreo: $150 por pista."
-                                                               styleClass="ayuda" wrapText="true"/>
-                                                    </children>
-                                                </VBox>
-                                            </children>
-                                        </GridPane>
-                                    </children>
-                                </VBox>
-
-                                <VBox fx:id="panelMezcla" spacing="12.0" styleClass="tarjeta, panel-propio"
-                                      maxWidth="Infinity" HBox.hgrow="ALWAYS">
-                                    <children>
-                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                            <children>
-                                                <Label text="Campos propios · Mezcla" styleClass="titulo-seccion"/>
-                                                <Region HBox.hgrow="ALWAYS"/>
-                                                <Label text="RF6" styleClass="chip-requisito"/>
-                                            </children>
-                                        </HBox>
-                                        <GridPane hgap="14.0" vgap="10.0">
-                                            <columnConstraints>
-                                                <ColumnConstraints minWidth="100.0" prefWidth="120.0"/>
-                                                <ColumnConstraints hgrow="ALWAYS"/>
-                                            </columnConstraints>
-                                            <children>
-                                                <Label text="Género *" styleClass="etiqueta-campo"
-                                                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                                                <VBox spacing="3.0" GridPane.rowIndex="0" GridPane.columnIndex="1">
-                                                    <children>
-                                                        <ComboBox fx:id="cmbGenero" maxWidth="Infinity"
-                                                                  promptText="Voz o Instrumental"/>
-                                                        <Label text="Voz: $2.000 por sesión · Instrumental: $3.500."
-                                                               styleClass="ayuda" wrapText="true"/>
-                                                    </children>
-                                                </VBox>
-
-                                                <Label text="Entrega *" styleClass="etiqueta-campo"
-                                                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                                                <VBox spacing="3.0" GridPane.rowIndex="1" GridPane.columnIndex="1">
-                                                    <children>
-                                                        <ComboBox fx:id="cmbEntrega" maxWidth="Infinity"
-                                                                  promptText="Digital o Masterizada"/>
-                                                        <Label text="Digital: $0 de recargo · Masterizada: $500."
-                                                               styleClass="ayuda" wrapText="true"/>
-                                                    </children>
-                                                </VBox>
-                                            </children>
-                                        </GridPane>
-                                    </children>
-                                </VBox>
-                            </children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="acciones-formulario">
+                            <Label fx:id="lblMensaje" styleClass="mensaje" wrapText="true"
+                                   HBox.hgrow="ALWAYS" />
+                            <Button fx:id="btnCancelar" text="Cancelar" styleClass="btn-fantasma"
+                                    onAction="#onCancelar" />
+                            <Button fx:id="btnGuardar" text="Guardar solicitud" styleClass="btn-primario"
+                                    onAction="#onGuardar" />
                         </HBox>
-
-                        <!-- ==================== ARTISTA ==================== -->
-                        <VBox spacing="12.0" styleClass="tarjeta">
-                            <children>
-                                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                    <children>
-                                        <Label text="Artista de la solicitud" styleClass="titulo-seccion"/>
-                                        <Region HBox.hgrow="ALWAYS"/>
-                                        <Label text="RF1 · C4" styleClass="chip-requisito"/>
-                                    </children>
-                                </HBox>
-
-                                <CheckBox fx:id="chkArtistaNuevo"
-                                          text="Registrar un artista nuevo en este ingreso"
-                                          onAction="#onModoArtistaCambiado"/>
-
-                                <VBox fx:id="panelArtistaExistente" spacing="6.0">
-                                    <children>
-                                        <Label text="Selecciona un artista existente *" styleClass="etiqueta-campo"/>
-                                        <ComboBox fx:id="cmbArtista" maxWidth="Infinity"
-                                                  promptText="Busca o selecciona un artista"/>
-                                        <Label text="El artista debe existir o registrarse antes de guardar la solicitud."
-                                               styleClass="ayuda" wrapText="true"/>
-                                    </children>
-                                </VBox>
-
-                                <VBox fx:id="panelArtistaNuevo" spacing="10.0" styleClass="panel-propio">
-                                    <children>
-                                        <Label text="Datos del artista nuevo" styleClass="subtitulo-seccion"/>
-                                        <GridPane hgap="16.0" vgap="10.0">
-                                            <columnConstraints>
-                                                <ColumnConstraints minWidth="150.0" prefWidth="180.0" maxWidth="220.0"/>
-                                                <ColumnConstraints hgrow="ALWAYS"/>
-                                            </columnConstraints>
-                                            <children>
-                                                <Label text="Código *" styleClass="etiqueta-campo"
-                                                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                                                <VBox spacing="3.0" GridPane.rowIndex="0" GridPane.columnIndex="1">
-                                                    <children>
-                                                        <TextField fx:id="txtCodigoArtista"
-                                                                   promptText="ENT-0000"
-                                                                   maxWidth="Infinity"/>
-                                                        <Label text="Formato ENT-0000. Debe ser único."
-                                                               styleClass="ayuda" wrapText="true"/>
-                                                    </children>
-                                                </VBox>
-
-                                                <Label text="Nombre *" styleClass="etiqueta-campo"
-                                                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                                                <TextField fx:id="txtNombreArtista"
-                                                           promptText="Nombre ficticio del artista"
-                                                           maxWidth="Infinity"
-                                                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-
-                                                <Label text="Correo *" styleClass="etiqueta-campo"
-                                                       GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                                                <VBox spacing="3.0" GridPane.rowIndex="2" GridPane.columnIndex="1">
-                                                    <children>
-                                                        <TextField fx:id="txtCorreoArtista"
-                                                                   promptText="correo@ficticio.cl"
-                                                                   maxWidth="Infinity"/>
-                                                        <Label text="Correo ficticio con formato válido."
-                                                               styleClass="ayuda" wrapText="true"/>
-                                                    </children>
-                                                </VBox>
-                                            </children>
-                                        </GridPane>
-                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                            <children>
-                                                <Button fx:id="btnRegistrarArtista"
-                                                        text="Registrar artista"
-                                                        onAction="#onRegistrarArtista"
-                                                        styleClass="btn-secundario"/>
-                                                <Label text="Se agrega a la lista de esta sesión; la unicidad real se valida en la tarea 16."
-                                                       styleClass="ayuda" wrapText="true" HBox.hgrow="ALWAYS"/>
-                                            </children>
-                                        </HBox>
-                                    </children>
-                                </VBox>
-                            </children>
-                        </VBox>
-
-                    </children>
-                </VBox>
+                    </VBox>
+                </HBox>
             </content>
         </ScrollPane>
     </center>
-
-    <bottom>
-        <VBox spacing="8.0" styleClass="barra-acciones">
-            <padding>
-                <Insets top="10.0" right="28.0" bottom="16.0" left="28.0"/>
-            </padding>
-            <children>
-                <Label fx:id="lblMensaje"
-                       text="Completa los datos y valida antes de guardar."
-                       styleClass="mensaje" wrapText="true"/>
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <children>
-                        <Label text="* Campos obligatorios" styleClass="ayuda"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Button fx:id="btnCancelar" text="Volver sin guardar"
-                                onAction="#onCancelar" cancelButton="true"
-                                styleClass="btn-secundario"/>
-                        <Button fx:id="btnGuardar" text="Guardar solicitud"
-                                onAction="#onGuardar" defaultButton="true"
-                                styleClass="btn-primario"/>
-                    </children>
-                </HBox>
-            </children>
-        </VBox>
-    </bottom>
 </BorderPane>

@@ -30,13 +30,18 @@ docs/MER.md                     Modelo entidad-relación y normalización
 sql/                            Script de creación, datos ficticios y verificación
 src/main/java/cl/duoc/audionorte/
   App.java / Launcher.java      Arranque JavaFX
+  controller/                   MainController, FormularioController, StyleGuideController, ArtistaDialogController
   model/                        Artista, OrdenAudio, Grabacion, Mezcla, Resumible
   dao/                          Contrato DAO e implementación MySQL
   repository/                   Fachada de negocio e inyección del DAO
   database/                     Conexión JDBC centralizada
   exception/                    Excepciones de negocio
-src/main/resources/             Configuración y vistas FXML (P2)
+src/main/resources/cl/duoc/audionorte/
+  css/audionorte.css            Hoja de estilos única del tema (T13)
+  view/                         main-view, formulario-view, guia-estilos-view, artista-dialog
+  config/bd.properties          Configuración de conexión
 src/test/java/                  Pruebas de modelo sin frameworks externos
+docs/                           MER, checklist P1 y capturas de evidencia (T11-T13)
 ```
 
 ## Base de datos
@@ -56,7 +61,7 @@ El esquema usa el patrón de **tabla principal + catálogo de tipos**:
 3. Ejecutar `sql/01_crear_bd_y_datos.sql` en phpMyAdmin o consola.
 4. Ajustar `src/main/resources/cl/duoc/audionorte/config/bd.properties` si el puerto no es 3306.
 5. Compilar: `mvn clean compile`.
-6. Ejecutar la app: clase `cl.duoc.audionorte.Launcher` (requiere las vistas de la tarea P2).
+6. Ejecutar la app: clase `cl.duoc.audionorte.Launcher`.
 
 ## Estado del plan
 
@@ -75,7 +80,12 @@ El esquema usa el patrón de **tabla principal + catálogo de tipos**:
 
 ### Participante 2 (interfaz, controladores y entrega)
 
-Pendiente: FXML, CSS, controladores, navegación, búsqueda dinámica, integración final y ZIP.
+- [x] T11. Vista principal FXML con `TableView`, columnas, botones y búsqueda.
+- [x] T12. Vista secundaria FXML con campos comunes, paneles por tipo y alta de artista.
+- [x] T13. Hoja CSS única, guía de estilos, diálogo y evidencias visuales.
+
+Pendiente: T14 en adelante (integración DAO/Repository en los controladores,
+edición/eliminación/avance de estados y empaquetado final).
 
 ## Pruebas del modelo
 

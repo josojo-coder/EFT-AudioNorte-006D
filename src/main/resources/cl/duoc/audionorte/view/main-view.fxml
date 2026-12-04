@@ -1,106 +1,223 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
 <!--
-  AudioNorte · Tarea 11
-  Vista principal: TableView con las columnas código, tipo, entidad, estado y valor,
-  más los botones de acciones. Todos los controles que usa el controlador tienen fx:id.
-
-  Dependencia: #2 (modelo OrdenAudio, Grabacion, Mezcla, Artista y Estado).
-  La hoja de estilos es una base provisional; se amplía en la tarea 13 (RF7 / I1).
+  AudioNorte · Tarea 13
+  Panel principal de demostración del tema visual.
+  La hoja CSS se declara una sola vez y se aplica también a las vistas
+  secundarias y a la guía de estilos (RF7).
 -->
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.duoc.audionorte.controller.MainController"
-            prefWidth="1180.0" prefHeight="720.0"
+            stylesheets="@../css/audionorte.css"
             styleClass="raiz"
-            stylesheets="@../css/audionorte.css">
+            prefWidth="1280.0"
+            prefHeight="820.0">
 
-    <top>
-        <VBox spacing="14.0" styleClass="cabecera">
-            <padding>
-                <Insets top="22.0" right="26.0" bottom="18.0" left="26.0"/>
-            </padding>
-            <children>
-                <HBox alignment="CENTER_LEFT" spacing="12.0">
-                    <children>
-                        <VBox spacing="2.0">
-                            <children>
-                                <Label text="AudioNorte" styleClass="marca"/>
-                                <Label text="Gestión de solicitudes de producción sonora"
-                                       styleClass="subtitulo"/>
-                            </children>
-                        </VBox>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label text="DSY1102 · Tarea 11" styleClass="etiqueta-tarea"/>
-                    </children>
-                </HBox>
+    <left>
+        <VBox styleClass="sidebar" prefWidth="238.0" spacing="0.0">
+            <padding><Insets top="24.0" right="16.0" bottom="20.0" left="16.0" /></padding>
 
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <children>
-                        <Label text="Buscar" styleClass="subtitulo"/>
-                        <TextField fx:id="txtBuscar"
-                                   promptText="Código (AUD-0001) o nombre de la entidad…"
-                                   HBox.hgrow="ALWAYS"/>
-                    </children>
-                </HBox>
-            </children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="marca-bloque">
+                <StackPane styleClass="logo-marca" prefWidth="44.0" prefHeight="44.0">
+                    <Label text="AN" styleClass="logo-texto" />
+                </StackPane>
+                <VBox spacing="1.0">
+                    <Label text="AudioNorte" styleClass="marca-nombre" />
+                    <Label text="Estudio de producción" styleClass="marca-sub" />
+                </VBox>
+            </HBox>
+
+            <Separator styleClass="separador-sidebar" />
+
+            <Label text="OPERACIÓN" styleClass="sidebar-seccion" />
+            <Button text="◉   Panel general" styleClass="nav-item, nav-item-activo" maxWidth="Infinity"
+                    onAction="#onNavPanel" />
+            <Button text="▤   Solicitudes" styleClass="nav-item" maxWidth="Infinity"
+                    onAction="#onNavSolicitudes" />
+            <Button fx:id="btnNavArtistas" text="♫   Artistas" styleClass="nav-item" maxWidth="Infinity"
+                    onAction="#onNavArtistas" />
+
+            <Label text="DISEÑO" styleClass="sidebar-seccion" />
+            <Button text="◈   Guía de estilo" styleClass="nav-item" maxWidth="Infinity"
+                    onAction="#onAbrirGuiaEstilos" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <VBox styleClass="sidebar-tarjeta" spacing="5.0">
+                <Label text="TEMA AUDIONORTE" styleClass="sidebar-tarjeta-titulo" />
+                <Label text="RF7 · I1" styleClass="sidebar-tarjeta-chip" />
+                <Label text="Una hoja CSS propia para todas las vistas y formularios."
+                       styleClass="sidebar-tarjeta-texto" wrapText="true" />
+            </VBox>
+            <Label text="v1.0 · EFT 2026-2 · 006D" styleClass="sidebar-version" />
         </VBox>
-    </top>
+    </left>
 
     <center>
-        <VBox spacing="10.0">
-            <padding>
-                <Insets top="18.0" right="26.0" bottom="8.0" left="26.0"/>
-            </padding>
-            <children>
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <children>
-                        <Label text="Solicitudes registradas" styleClass="titulo-seccion"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="lblResumen" text="0 solicitudes" styleClass="contador"/>
-                    </children>
+        <BorderPane styleClass="contenido">
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="cabecera-principal">
+                    <VBox spacing="2.0">
+                        <Label text="Panel de solicitudes" styleClass="titulo-pagina" />
+                        <Label text="Grabación y mezcla · datos ficticios del estudio" styleClass="subtitulo-pagina" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <HBox alignment="CENTER_LEFT" styleClass="buscador-caja" spacing="6.0">
+                        <Label text="⌕" styleClass="icono-buscar" />
+                        <TextField fx:id="txtBuscar" promptText="Buscar por código o artista" styleClass="buscador" />
+                    </HBox>
+                    <Button fx:id="btnNueva" text="+  Nueva solicitud" styleClass="btn-primario, btn-cabecera"
+                            onAction="#onNuevaSolicitud" />
                 </HBox>
+            </top>
 
-                <TableView fx:id="tablaSolicitudes" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="140.0"/>
-                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="130.0"/>
-                        <TableColumn fx:id="colEntidad" text="Entidad" prefWidth="260.0"/>
-                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="140.0"/>
-                        <TableColumn fx:id="colValor" text="Valor" prefWidth="150.0"/>
-                    </columns>
-                    <placeholder>
-                        <Label text="No hay solicitudes para mostrar"/>
-                    </placeholder>
-                </TableView>
+            <center>
+                <ScrollPane fx:id="scrollContenido" fitToWidth="true" styleClass="scroll-contenido">
+                    <content>
+                        <VBox spacing="18.0" styleClass="pagina">
+                            <padding><Insets top="22.0" right="26.0" bottom="26.0" left="26.0" /></padding>
 
-                <Label fx:id="lblMensaje" text="Vista lista." styleClass="mensaje" wrapText="true"/>
-            </children>
-        </VBox>
+                            <HBox spacing="24.0" styleClass="tarjeta, hero">
+                                <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+                                    <Label text="ESTUDIO DE PRODUCCIÓN · 2026" styleClass="chip, chip-acento" />
+                                    <Label text="Cada sesión, en su mejor mezcla."
+                                           styleClass="hero-titulo" wrapText="true" />
+                                    <Label text="Registra grabaciones y mezclas, revisa el valor estimado y mantén el pulso del estudio en una sola pantalla."
+                                           styleClass="hero-texto" wrapText="true" />
+                                    <HBox spacing="10.0">
+                                        <Button fx:id="btnNuevaGrabacion" text="Nueva grabación"
+                                                styleClass="btn-primario" onAction="#onNuevaGrabacion" />
+                                        <Button fx:id="btnNuevaMezcla" text="Nueva mezcla"
+                                                styleClass="btn-secundario" onAction="#onNuevaMezcla" />
+                                        <Button text="Ver guía de estilo" styleClass="btn-fantasma"
+                                                onAction="#onAbrirGuiaEstilos" />
+                                    </HBox>
+                                </VBox>
+
+                                <VBox styleClass="hero-medidor" prefWidth="248.0" spacing="6.0">
+                                    <Label text="INGRESOS ESTIMADOS" styleClass="etiqueta-mini" />
+                                    <Label fx:id="lblIngresos" styleClass="hero-valor" />
+                                    <Label text="Suma de las solicitudes visibles" styleClass="ayuda" />
+                                    <HBox alignment="BOTTOM_LEFT" spacing="4.0" styleClass="ecualizador">
+                                        <Region styleClass="ecualizador-barra, barra-1" />
+                                        <Region styleClass="ecualizador-barra, barra-2" />
+                                        <Region styleClass="ecualizador-barra, barra-3" />
+                                        <Region styleClass="ecualizador-barra, barra-4" />
+                                        <Region styleClass="ecualizador-barra, barra-5" />
+                                        <Region styleClass="ecualizador-barra, barra-6" />
+                                        <Region styleClass="ecualizador-barra, barra-7" />
+                                        <Region styleClass="ecualizador-barra, barra-8" />
+                                        <Region styleClass="ecualizador-barra, barra-9" />
+                                        <Region styleClass="ecualizador-barra, barra-10" />
+                                    </HBox>
+                                </VBox>
+                            </HBox>
+
+                            <HBox spacing="14.0">
+                                <VBox styleClass="tarjeta, stat-card" HBox.hgrow="ALWAYS" spacing="6.0">
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                        <StackPane styleClass="stat-icono, stat-icono-azul">
+                                            <Label text="▤" styleClass="stat-icono-texto" />
+                                        </StackPane>
+                                        <Label text="Total" styleClass="stat-titulo" />
+                                    </HBox>
+                                    <Label fx:id="lblTotal" text="0" styleClass="stat-valor" />
+                                    <Label text="Solicitudes registradas" styleClass="stat-caption" />
+                                </VBox>
+
+                                <VBox styleClass="tarjeta, stat-card" HBox.hgrow="ALWAYS" spacing="6.0">
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                        <StackPane styleClass="stat-icono, stat-icono-ambar">
+                                            <Label text="◷" styleClass="stat-icono-texto" />
+                                        </StackPane>
+                                        <Label text="Pendientes" styleClass="stat-titulo" />
+                                    </HBox>
+                                    <Label fx:id="lblPendientes" text="0" styleClass="stat-valor" />
+                                    <Label text="Listas para iniciar" styleClass="stat-caption" />
+                                </VBox>
+
+                                <VBox styleClass="tarjeta, stat-card" HBox.hgrow="ALWAYS" spacing="6.0">
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                        <StackPane styleClass="stat-icono, stat-icono-teal">
+                                            <Label text="◉" styleClass="stat-icono-texto" />
+                                        </StackPane>
+                                        <Label text="En proceso" styleClass="stat-titulo" />
+                                    </HBox>
+                                    <Label fx:id="lblEnProceso" text="0" styleClass="stat-valor" />
+                                    <Label text="Sesiones en curso" styleClass="stat-caption" />
+                                </VBox>
+
+                                <VBox styleClass="tarjeta, stat-card" HBox.hgrow="ALWAYS" spacing="6.0">
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                        <StackPane styleClass="stat-icono, stat-icono-verde">
+                                            <Label text="✓" styleClass="stat-icono-texto" />
+                                        </StackPane>
+                                        <Label text="Finalizadas" styleClass="stat-titulo" />
+                                    </HBox>
+                                    <Label fx:id="lblFinalizadas" text="0" styleClass="stat-valor" />
+                                    <Label text="Entregas cerradas" styleClass="stat-caption" />
+                                </VBox>
+                            </HBox>
+
+                            <VBox styleClass="tarjeta, tabla-card" spacing="0.0" VBox.vgrow="ALWAYS">
+                                <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="tabla-cabecera">
+                                    <VBox spacing="2.0">
+                                        <Label text="Solicitudes recientes" styleClass="titulo-seccion" />
+                                        <Label text="Datos de demostración · sin persistencia" styleClass="ayuda" />
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="lblConteo" text="0 solicitudes" styleClass="chip, chip-suave" />
+                                </HBox>
+
+                                <TableView fx:id="tablaSolicitudes" styleClass="tabla-solicitudes"
+                                           prefHeight="318.0" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="112.0" />
+                                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="124.0" />
+                                        <TableColumn fx:id="colArtista" text="Artista" prefWidth="220.0" />
+                                        <TableColumn fx:id="colSesiones" text="Sesiones" prefWidth="92.0" />
+                                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="145.0" />
+                                        <TableColumn fx:id="colValor" text="Valor" prefWidth="130.0" />
+                                    </columns>
+                                </TableView>
+
+                                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="tabla-pie">
+                                    <Label fx:id="lblSeleccion" text="Selecciona una fila para ver su ficha."
+                                           styleClass="ayuda" wrapText="true" HBox.hgrow="ALWAYS" />
+                                    <Button fx:id="btnVerFicha" text="Ver ficha" styleClass="btn-fantasma"
+                                            onAction="#onVerFicha" disable="true" />
+                                    <Button fx:id="btnEditar" text="Editar" styleClass="btn-fantasma"
+                                            onAction="#onEditar" disable="true" />
+                                    <Button fx:id="btnEliminar" text="Eliminar" styleClass="btn-peligro-suave"
+                                            onAction="#onEliminar" disable="true" />
+                                </HBox>
+                            </VBox>
+
+                            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="pie-pagina">
+                                <Label text="AudioNorte · Tema visual aplicado con una hoja CSS propia"
+                                       styleClass="ayuda" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label text="RF7 · I1" styleClass="chip, chip-requisito" />
+                            </HBox>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </center>
+        </BorderPane>
     </center>
-
-    <bottom>
-        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="barra-acciones">
-            <padding>
-                <Insets top="14.0" right="26.0" bottom="18.0" left="26.0"/>
-            </padding>
-            <children>
-                <Button fx:id="btnNueva" text="+ Nueva solicitud"
-                        onAction="#onNueva" styleClass="btn-primario"/>
-                <Button fx:id="btnEditar" text="Editar"
-                        onAction="#onEditar" styleClass="btn-secundario"/>
-                <Button fx:id="btnEliminar" text="Eliminar"
-                        onAction="#onEliminar" styleClass="btn-peligro"/>
-                <Button fx:id="btnAvanzar" text="Avanzar estado"
-                        onAction="#onAvanzar" styleClass="btn-secundario"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Button fx:id="btnRefrescar" text="Actualizar"
-                        onAction="#onRefrescar" styleClass="btn-secundario"/>
-            </children>
-        </HBox>
-    </bottom>
 </BorderPane>

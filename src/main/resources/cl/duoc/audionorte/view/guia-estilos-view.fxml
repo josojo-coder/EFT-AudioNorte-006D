@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  AudioNorte · Tarea 13
+  Guía de estilo viva: muestra la paleta, la tipografía y los componentes
+  que define la hoja CSS. Es una tercera vista para comprobar RF7.
+-->
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.audionorte.controller.StyleGuideController"
+            stylesheets="@../css/audionorte.css"
+            styleClass="raiz"
+            prefWidth="1180.0"
+            prefHeight="860.0">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="barra-formulario">
+            <Button fx:id="btnVolver" text="←  Volver" styleClass="btn-fantasma" onAction="#onVolver" />
+            <Separator orientation="VERTICAL" styleClass="separador-vertical" />
+            <VBox spacing="1.0">
+                <Label text="Guía de estilo AudioNorte" styleClass="titulo-pagina" />
+                <Label text="Paleta, tipografía y componentes de la hoja CSS" styleClass="subtitulo-pagina" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="RF7 · CSS propio" styleClass="chip, chip-requisito" />
+            <Label text="I1 · Contexto AudioNorte" styleClass="chip, chip-acento" />
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-contenido">
+            <content>
+                <VBox spacing="18.0" styleClass="pagina">
+                    <padding><Insets top="22.0" right="26.0" bottom="26.0" left="26.0" /></padding>
+
+                    <HBox spacing="24.0" styleClass="tarjeta, hero">
+                        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                            <Label text="IDENTIDAD VISUAL" styleClass="chip, chip-acento" />
+                            <Label text="Un tema con identidad de estudio."
+                                   styleClass="hero-titulo" wrapText="true" />
+                            <Label text="Azul de consola, verde de señal y ámbar de VU meter. La paleta evoca una sala de producción sin sacrificar legibilidad, contraste ni foco visible."
+                                   styleClass="hero-texto" wrapText="true" />
+                        </VBox>
+                        <VBox styleClass="hero-medidor" prefWidth="250.0" spacing="6.0">
+                            <Label text="HOJA ÚNICA" styleClass="etiqueta-mini" />
+                            <Label text="audionorte.css" styleClass="hero-valor" />
+                            <Label text="Aplicada a 3 vistas + 1 diálogo" styleClass="ayuda" />
+                            <HBox alignment="BOTTOM_LEFT" spacing="4.0" styleClass="ecualizador">
+                                <Region styleClass="ecualizador-barra, barra-1" />
+                                <Region styleClass="ecualizador-barra, barra-2" />
+                                <Region styleClass="ecualizador-barra, barra-3" />
+                                <Region styleClass="ecualizador-barra, barra-4" />
+                                <Region styleClass="ecualizador-barra, barra-5" />
+                                <Region styleClass="ecualizador-barra, barra-6" />
+                                <Region styleClass="ecualizador-barra, barra-7" />
+                                <Region styleClass="ecualizador-barra, barra-8" />
+                                <Region styleClass="ecualizador-barra, barra-9" />
+                                <Region styleClass="ecualizador-barra, barra-10" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <VBox styleClass="tarjeta" spacing="12.0">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Paleta del tema" styleClass="titulo-seccion" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label text="-an-* · colores con nombre" styleClass="chip, chip-suave" />
+                        </HBox>
+
+                        <FlowPane hgap="12.0" vgap="12.0">
+                            <VBox styleClass="tarjeta, swatch-card" spacing="4.0">
+                                <Region styleClass="swatch, swatch-tinta" />
+                                <Label text="Tinta" styleClass="swatch-nombre" />
+                                <Label text="#0B1B2B" styleClass="swatch-hex" />
+                                <Label text="Texto principal" styleClass="ayuda" />
+                            </VBox>
+                            <VBox styleClass="tarjeta, swatch-card" spacing="4.0">
+                                <Region styleClass="swatch, swatch-navy" />
+                                <Label text="Navy" styleClass="swatch-nombre" />
+                                <Label text="#112A4B" styleClass="swatch-hex" />
+                                <Label text="Sidebar y títulos" styleClass="ayuda" />
+                            </VBox>
+                            <VBox styleClass="tarjeta, swatch-card" spacing="4.0">
+                                <Region styleClass="swatch, swatch-teal" />
+                                <Label text="Teal" styleClass="swatch-nombre" />
+                                <Label text="#0E7C86" styleClass="swatch-hex" />
+                                <Label text="Acción principal" styleClass="ayuda" />
+                            </VBox>
+                            <VBox styleClass="tarjeta, swatch-card" spacing="4.0">
+                                <Region styleClass="swatch, swatch-ambar" />
+                                <Label text="Ámbar" styleClass="swatch-nombre" />
+                                <Label text="#E0A458" styleClass="swatch-hex" />
+                                <Label text="Acento y VU meter" styleClass="ayuda" />
+                            </VBox>
+                            <VBox styleClass="tarjeta, swatch-card" spacing="4.0">
+                                <Region styleClass="swatch, swatch-coral" />
+                                <Label text="Coral" styleClass="swatch-nombre" />
+                                <Label text="#D95D4F" styleClass="swatch-hex" />
+                                <Label text="Alertas y peligro" styleClass="ayuda" />
+                            </VBox>
+                            <VBox styleClass="tarjeta, swatch-card" spacing="4.0">
+                                <Region styleClass="swatch, swatch-fondo" />
+                                <Label text="Fondo" styleClass="swatch-nombre" />
+                                <Label text="#EEF3F7" styleClass="swatch-hex" />
+                                <Label text="Lienzo general" styleClass="ayuda" />
+                            </VBox>
+                            <VBox styleClass="tarjeta, swatch-card" spacing="4.0">
+                                <Region styleClass="swatch, swatch-superficie" />
+                                <Label text="Superficie" styleClass="swatch-nombre" />
+                                <Label text="#FFFFFF" styleClass="swatch-hex" />
+                                <Label text="Tarjetas y campos" styleClass="ayuda" />
+                            </VBox>
+                            <VBox styleClass="tarjeta, swatch-card" spacing="4.0">
+                                <Region styleClass="swatch, swatch-linea" />
+                                <Label text="Línea" styleClass="swatch-nombre" />
+                                <Label text="#D7E2EA" styleClass="swatch-hex" />
+                                <Label text="Bordes y separadores" styleClass="ayuda" />
+                            </VBox>
+                        </FlowPane>
+                    </VBox>
+
+                    <HBox spacing="16.0">
+                        <VBox styleClass="tarjeta" spacing="10.0" HBox.hgrow="ALWAYS">
+                            <Label text="TIPOGRAFÍA" styleClass="etiqueta-mini" />
+                            <Label text="Título de página" styleClass="muestra-h1" />
+                            <Label text="Subtítulo de sección" styleClass="muestra-h2" />
+                            <Label text="Texto de apoyo para explicar una acción o un dato relevante."
+                                   styleClass="muestra-body" wrapText="true" />
+                            <Label text="ETIQUETA PEQUEÑA · MAYÚSCULAS" styleClass="muestra-caption" />
+                            <Separator styleClass="separador-suave" />
+                            <Label text="Familia Segoe UI con jerarquías 26 / 17 / 13 / 11 px."
+                                   styleClass="ayuda" wrapText="true" />
+                        </VBox>
+
+                        <VBox styleClass="tarjeta" spacing="12.0" HBox.hgrow="ALWAYS">
+                            <Label text="COMPONENTES" styleClass="etiqueta-mini" />
+                            <HBox spacing="8.0">
+                                <Button text="Primario" styleClass="btn-primario" />
+                                <Button text="Secundario" styleClass="btn-secundario" />
+                                <Button text="Fantasía" styleClass="btn-fantasma" />
+                                <Button text="Peligro" styleClass="btn-peligro-suave" />
+                            </HBox>
+                            <HBox spacing="8.0">
+                                <Label text="Pendiente" styleClass="chip-estado, estado-pendiente" />
+                                <Label text="En proceso" styleClass="chip-estado, estado-proceso" />
+                                <Label text="Finalizada" styleClass="chip-estado, estado-finalizada" />
+                                <Label text="Grabación" styleClass="chip, chip-grabacion" />
+                                <Label text="Mezcla" styleClass="chip, chip-mezcla" />
+                            </HBox>
+                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                <TextField promptText="Campo de texto" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                <ComboBox promptText="Combo" prefWidth="150.0" />
+                            </HBox>
+                            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                <CheckBox text="Opción activa" selected="true" />
+                                <ProgressBar progress="0.64" prefWidth="180.0" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <VBox styleClass="tarjeta" spacing="10.0">
+                        <Label text="Mapa de clases CSS" styleClass="titulo-seccion" />
+                        <GridPane hgap="16.0" vgap="7.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="180.0" prefWidth="210.0" />
+                                <ColumnConstraints minWidth="460.0" prefWidth="620.0" hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <Label text=".raiz / .contenido" styleClass="codigo-css"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <Label text="Fondo general y área de contenido." styleClass="ayuda"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                            <Label text=".sidebar / .nav-item" styleClass="codigo-css"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <Label text="Navegación lateral oscura y estado activo." styleClass="ayuda"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            <Label text=".tarjeta / .hero" styleClass="codigo-css"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <Label text="Superficies blancas, sombra suave y bloque destacado." styleClass="ayuda"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                            <Label text=".btn-primario / .btn-secundario" styleClass="codigo-css"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <Label text="Acciones principales y secundarias con hover y foco." styleClass="ayuda"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            <Label text=".chip-estado / .estado-*" styleClass="codigo-css"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                            <Label text="Pendiente, En proceso y Finalizada con color semántico." styleClass="ayuda"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                            <Label text=".panel-propio" styleClass="codigo-css"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                            <Label text="Bloque de campos propios del tipo de solicitud." styleClass="ayuda"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                            <Label text=".dialogo-audionorte" styleClass="codigo-css"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                            <Label text="Alertas y diálogos con la misma identidad visual." styleClass="ayuda"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        </GridPane>
+                    </VBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="tarjeta, copiar-card">
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                            <Label text="Integrar en el proyecto definitivo" styleClass="titulo-seccion" />
+                            <Label fx:id="lblCopiado"
+                                   text="Copia la ruta de la hoja y agrégala como stylesheet en cada vista."
+                                   styleClass="ayuda" wrapText="true" />
+                        </VBox>
+                        <Button text="Copiar ruta de la hoja" styleClass="btn-secundario" onAction="#onCopiarRuta" />
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

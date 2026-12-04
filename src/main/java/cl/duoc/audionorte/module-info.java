@@ -10,4 +10,5 @@ module cl.duoc.audionorte {
     exports cl.duoc.audionorte.exception;
 
     opens cl.duoc.audionorte to javafx.fxml;
+    opens cl.duoc.audionorte.controller to javafx.fxml;
 }

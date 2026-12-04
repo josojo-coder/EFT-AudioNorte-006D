@@ -1,0 +1,177 @@
+/*
+ * AudioNorte · Tema visual base (I1)
+ * Base provisional para la tarea 11. La tarea 13 amplía y aplica el tema
+ * a todas las vistas y formularios (RF7).
+ */
+
+.root {
+    -fx-font-family: "Segoe UI", "Carlito", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.raiz {
+    -fx-background-color: linear-gradient(to bottom right, #0b1220, #111c31);
+}
+
+.cabecera {
+    -fx-background-color: rgba(17, 28, 49, 0.96);
+    -fx-border-color: transparent transparent #1f2f4a transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.marca {
+    -fx-text-fill: #f5a623;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-text-fill: #9fb3c8;
+}
+
+.etiqueta-tarea {
+    -fx-text-fill: #7dd3fc;
+    -fx-background-color: #0f2a3d;
+    -fx-padding: 4 10 4 10;
+    -fx-background-radius: 12;
+}
+
+.titulo-seccion {
+    -fx-text-fill: #e6edf7;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.contador {
+    -fx-text-fill: #9fb3c8;
+}
+
+.mensaje {
+    -fx-text-fill: #9fb3c8;
+}
+
+/* ------------------------- Tabla ------------------------- */
+
+.table-view {
+    -fx-background-color: #0f1a2b;
+    -fx-control-inner-background: #0f1a2b;
+    -fx-table-cell-border-color: #1f2f4a;
+    -fx-background-radius: 10;
+    -fx-border-color: #1f2f4a;
+    -fx-border-radius: 10;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #16253c;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 38;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #cfe2f3;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #0f1a2b;
+    -fx-border-color: transparent transparent #16253c transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #111f34;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #1f6feb;
+}
+
+.table-cell {
+    -fx-text-fill: #dbe7f3;
+    -fx-padding: 8 10 8 10;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #7f93a8;
+}
+
+/* ------------------------- Campos ------------------------- */
+
+.text-field {
+    -fx-background-color: #0b1424;
+    -fx-text-fill: #e6edf7;
+    -fx-prompt-text-fill: #71869c;
+    -fx-background-radius: 8;
+    -fx-border-color: #24395a;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12 8 12;
+}
+
+.text-field:focused {
+    -fx-border-color: #f5a623;
+}
+
+/* ------------------------- Botones ------------------------- */
+
+.button {
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-primario {
+    -fx-background-color: #f5a623;
+    -fx-text-fill: #101828;
+}
+
+.btn-primario:hover {
+    -fx-background-color: #ffc04d;
+}
+
+.btn-secundario {
+    -fx-background-color: #1b2b45;
+    -fx-text-fill: #cfe2f3;
+}
+
+.btn-secundario:hover {
+    -fx-background-color: #24395a;
+}
+
+.btn-peligro {
+    -fx-background-color: #b42318;
+    -fx-text-fill: white;
+}
+
+.btn-peligro:hover {
+    -fx-background-color: #d92d20;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.barra-acciones {
+    -fx-background-color: rgba(17, 28, 49, 0.96);
+    -fx-border-color: #1f2f4a transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ------------------------- Diálogos ------------------------- */
+
+.dialog-pane {
+    -fx-background-color: #111c31;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #16253c;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: #e6edf7;
+}

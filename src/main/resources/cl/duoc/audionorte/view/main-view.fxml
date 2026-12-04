@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+  AudioNorte · Tarea 11
+  Vista principal: TableView con las columnas código, tipo, entidad, estado y valor,
+  más los botones de acciones. Todos los controles que usa el controlador tienen fx:id.
+
+  Dependencia: #2 (modelo OrdenAudio, Grabacion, Mezcla, Artista y Estado).
+  La hoja de estilos es una base provisional; se amplía en la tarea 13 (RF7 / I1).
+-->
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.audionorte.controller.MainController"
+            prefWidth="1180.0" prefHeight="720.0"
+            styleClass="raiz"
+            stylesheets="@../css/audionorte.css">
+
+    <top>
+        <VBox spacing="14.0" styleClass="cabecera">
+            <padding>
+                <Insets top="22.0" right="26.0" bottom="18.0" left="26.0"/>
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <VBox spacing="2.0">
+                            <children>
+                                <Label text="AudioNorte" styleClass="marca"/>
+                                <Label text="Gestión de solicitudes de producción sonora"
+                                       styleClass="subtitulo"/>
+                            </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="DSY1102 · Tarea 11" styleClass="etiqueta-tarea"/>
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Buscar" styleClass="subtitulo"/>
+                        <TextField fx:id="txtBuscar"
+                                   promptText="Código (AUD-0001) o nombre de la entidad…"
+                                   HBox.hgrow="ALWAYS"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets top="18.0" right="26.0" bottom="8.0" left="26.0"/>
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Solicitudes registradas" styleClass="titulo-seccion"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblResumen" text="0 solicitudes" styleClass="contador"/>
+                    </children>
+                </HBox>
+
+                <TableView fx:id="tablaSolicitudes" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="140.0"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="130.0"/>
+                        <TableColumn fx:id="colEntidad" text="Entidad" prefWidth="260.0"/>
+                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="140.0"/>
+                        <TableColumn fx:id="colValor" text="Valor" prefWidth="150.0"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No hay solicitudes para mostrar"/>
+                    </placeholder>
+                </TableView>
+
+                <Label fx:id="lblMensaje" text="Vista lista." styleClass="mensaje" wrapText="true"/>
+            </children>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="barra-acciones">
+            <padding>
+                <Insets top="14.0" right="26.0" bottom="18.0" left="26.0"/>
+            </padding>
+            <children>
+                <Button fx:id="btnNueva" text="+ Nueva solicitud"
+                        onAction="#onNueva" styleClass="btn-primario"/>
+                <Button fx:id="btnEditar" text="Editar"
+                        onAction="#onEditar" styleClass="btn-secundario"/>
+                <Button fx:id="btnEliminar" text="Eliminar"
+                        onAction="#onEliminar" styleClass="btn-peligro"/>
+                <Button fx:id="btnAvanzar" text="Avanzar estado"
+                        onAction="#onAvanzar" styleClass="btn-secundario"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnRefrescar" text="Actualizar"
+                        onAction="#onRefrescar" styleClass="btn-secundario"/>
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>

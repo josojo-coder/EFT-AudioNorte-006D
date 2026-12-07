@@ -59,6 +59,7 @@ El proyecto se entrega con `pom.xml`, `src/`, `sql/`, `docs/MER.md`, `README.md`
 y este documento. Para ejecutar la integración real se debe aplicar el script SQL,
 configurar `bd.properties` y definir `AUDIONORTE_MYSQL=true` antes de `mvn test`.
 
-> Estado Git: el repositorio local conserva el historial; los cambios de esta
-> integración deben confirmarse y publicarse según lo acordado con el equipo.
-> No se declara un push que no haya sido verificado.
+> Estado Git: los cambios de esta integración están confirmados localmente en la
+> rama `feature/eft-caso04`, integrada a `main` con un merge. El repositorio local
+> queda por delante de `origin/main`; la publicación (push) no se ha ejecutado y
+> no se declara hasta verificarla.

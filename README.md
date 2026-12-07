@@ -93,6 +93,8 @@ El esquema usa el patrón de **tabla principal + catálogo de tipos**:
 - [x] T16. Edición de solicitudes con código y tipo bloqueados.
 - [x] T17. Eliminación con confirmación y respeto de la regla R1.
 - [x] T18. Avance secuencial de estado y recarga de la tabla.
+- [x] T19. Navegación modal, transferencia de datos y errores descriptivos sin éxito falso.
+- [x] T20. Merge de la rama, ZIP con `.git`, checklist y guion de defensa.
 
 La aplicación integra el CRUD completo sobre MySQL. Si la base no está
 disponible, la vista principal se abre con la tabla vacía y muestra el error en
@@ -139,7 +141,7 @@ Resultado esperado: `Tests run: 17, Failures: 0, Errors: 0, Skipped: 0` y
 | C8. Datos ficticios, sin servicios externos | Script SQL y artistas de ejemplo. |
 | RF1. Registro en vista secundaria | Formulario FXML + `MainController.FormularioVista`; artista existente o nuevo. |
 | RF2. `TableView` con cinco columnas | `main-view.fxml` + `configurarColumnas()`. |
-| RF3. Búsqueda en tiempo real por código o artista | `FilteredList` + `OrdenAudioRepository.coincide()`, sin botón. |
+| RF3. Búsqueda en tiempo real por código o artista | `filtrar()` llama a `repositorio.buscar(texto)` y `FilteredList` decide las filas visibles; al limpiar se recuperan todas. |
 | RF4. Edición precargada con código bloqueado | `abrirFormulario(original)`; código y tipo no editables. |
 | RF5. Eliminación con confirmación | `onEliminar()` con `Alert` de confirmación. |
 | RF6. Campos según el tipo | `aplicarTipo()` habilita solo los campos del subtipo. |
@@ -155,3 +157,10 @@ Resultado esperado: `Tests run: 17, Failures: 0, Errors: 0, Skipped: 0` y
 - Estados: `Pendiente → En proceso → Finalizada`. Una solicitud finalizada no se edita ni elimina (R1).
 - Persistencia exclusiva en MySQL. Sin JSON, texto ni memoria como almacenamiento permanente.
 - Datos ficticios. No subir credenciales reales.
+
+## Documentos de entrega
+
+- `EVIDENCIA_EFT.md`: cumplimiento C1–C8, RF1–RF8, R1 e I1.
+- `EVIDENCIA_TAREAS15-19.md`: detalle de búsqueda, registro, edición, eliminación y navegación.
+- `CHECKLIST_ENTREGA.md`: checklist final con lo verificado y lo pendiente.
+- `DEFENSA_10MIN.md`: guion cronometrado para EA1, EA2, EA3 y Git.

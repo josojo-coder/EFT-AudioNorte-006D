@@ -47,7 +47,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 
 /**
  * Único controlador de AudioNorte.
@@ -191,19 +193,39 @@ public class MainController {
     }
 
     /**
-     * Prepara la lista filtrable que alimenta la tabla. El buscador reutiliza
-     * la misma regla de comparación que el repositorio.
+     * Prepara la lista filtrable que alimenta la tabla. El buscador usa la
+     * sobrecarga {@link OrdenAudioRepository#buscar(String)} de la tarea 6 y
+     * conserva la lista completa en memoria para no perder registros al limpiar.
      */
     private void configurarFiltro() {
         solicitudesFiltradas = new FilteredList<>(solicitudes, solicitud -> true);
         tablaSolicitudes.setItems(solicitudesFiltradas);
 
-        txtBuscar.textProperty().addListener((observable, anterior, texto) -> {
-            String filtro = texto == null ? "" : texto;
-            solicitudesFiltradas.setPredicate(
-                    solicitud -> OrdenAudioRepository.coincide(solicitud, filtro));
+        txtBuscar.textProperty().addListener(
+                (observable, anterior, texto) -> filtrar(texto));
+    }
+
+    /**
+     * RF3: búsqueda en tiempo real por código o nombre de artista. La consulta
+     * se delega al Repository, que aplica la regla de negocio; al dejar el
+     * campo vacío se vuelve a mostrar todo.
+     */
+    private void filtrar(String texto) {
+        String filtro = texto == null ? "" : texto.trim();
+        try {
+            if (filtro.isEmpty()) {
+                solicitudesFiltradas.setPredicate(solicitud -> true);
+            } else {
+                Set<String> codigos = repositorio.buscar(filtro).stream()
+                        .map(OrdenAudio::getCodigo)
+                        .collect(Collectors.toSet());
+                solicitudesFiltradas.setPredicate(
+                        solicitud -> codigos.contains(solicitud.getCodigo()));
+            }
             actualizarResumen();
-        });
+        } catch (PersistenciaException e) {
+            lblMensaje.setText("No se pudo realizar la búsqueda: " + e.getMessage());
+        }
     }
 
     /**
@@ -303,7 +325,7 @@ public class MainController {
             actualizarBotones(null);
             lblMensaje.setText("Solicitud " + seleccionada.getCodigo() + " eliminada.");
         } catch (ValidacionException | PersistenciaException e) {
-            mostrarAlerta("Eliminar solicitud", e.getMessage());
+            mostrarError("Eliminar solicitud", e.getMessage());
         }
     }
 
@@ -337,7 +359,7 @@ public class MainController {
             lblMensaje.setText("Solicitud " + actualizada.getCodigo()
                     + " avanzó a \"" + actualizada.getEstado() + "\".");
         } catch (ValidacionException | PersistenciaException e) {
-            mostrarAlerta("Avanzar estado", e.getMessage());
+            mostrarError("Avanzar estado", e.getMessage());
         }
     }
 
@@ -377,10 +399,10 @@ public class MainController {
                         : "Solicitud " + original.getCodigo() + " actualizada correctamente.");
             }
         } catch (IOException e) {
-            mostrarAlerta("Formulario",
+            mostrarError("Formulario",
                     "No se pudo abrir el formulario de solicitud: " + e.getMessage());
         } catch (ValidacionException | PersistenciaException e) {
-            mostrarAlerta("Formulario", e.getMessage());
+            mostrarError("Formulario", e.getMessage());
         }
     }
 
@@ -510,6 +532,14 @@ public class MainController {
 
     private void mostrarAlerta(String titulo, String mensaje) {
         mostrarDialogo(Alert.AlertType.WARNING, titulo, mensaje);
+    }
+
+    /**
+     * Errores de validación o de persistencia: se informa el problema real y
+     * nunca se muestra un mensaje de éxito.
+     */
+    private void mostrarError(String titulo, String mensaje) {
+        mostrarDialogo(Alert.AlertType.ERROR, titulo, mensaje);
     }
 
     private void mostrarDialogo(Alert.AlertType tipo, String titulo, String mensaje) {

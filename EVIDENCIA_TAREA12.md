@@ -4,6 +4,14 @@
 **Requisitos:** RF1 y RF6.
 **Dependencia:** #2 (modelo del negocio).
 
+> **Documento histórico de la Tarea 12.** Las secciones siguientes describen el
+> estado original de esa entrega y pueden mencionar clases o comportamientos que
+> ya cambiaron. En la versión EFT toda la lógica de interfaz se consolidó en un
+> único `MainController`; `FormularioController` ya no existe. El archivo
+> `formulario-view.fxml` se conserva como layout sin `fx:controller` y sus
+> controles se cablean desde `MainController`. Para el estado final del caso 04
+> revisar `README.md` y `EVIDENCIA_EFT.md`.
+
 ---
 
 ## 1. Checklist de cumplimiento

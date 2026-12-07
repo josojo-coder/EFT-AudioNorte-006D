@@ -6,6 +6,15 @@
 
 **Tecnologías:** JDK 21, JavaFX 21.0.6, Maven, FXML y CSS de JavaFX.
 
+> **Documento histórico de la Tarea 13.** Las secciones siguientes describen el
+> estado original de esa entrega y pueden mencionar clases o vistas que ya
+> cambiaron. En la versión EFT toda la lógica de interfaz se consolidó en un
+> único `MainController`; `FormularioController`, `ArtistaDialogController` y
+> `StyleGuideController` ya no existen, y la vista `guia-estilos-view.fxml` fue
+> retirada. La hoja `audionorte.css` se mantiene y sigue aplicándose a la vista
+> principal, al formulario y al diálogo. Para el estado final del caso 04
+> revisar `README.md` y `EVIDENCIA_EFT.md`.
+
 ---
 
 ## 1. Checklist de cumplimiento

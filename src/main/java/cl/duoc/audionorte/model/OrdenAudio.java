@@ -176,7 +176,7 @@ public abstract class OrdenAudio implements Resumible {
     public abstract double calcularValor();
 
     protected final String valorEnPesos() {
-        return String.format(Locale.of("es", "CL"), "$%,.0f", calcularValor());
+        return String.format(Locale.forLanguageTag("es-CL"), "$%,.0f", calcularValor());
     }
 
     @Override

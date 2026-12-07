@@ -1,972 +1,355 @@
 /*
- * ============================================================================
- *  AUDIONORTE · HOJA DE ESTILOS PROPIA
- *  Tarea 13 · RF7 (CSS en todas las vistas) · I1 (tema visual del contexto)
- * ============================================================================
- *
- *  Paleta inspirada en una sala de producción sonora:
- *    tinta     #0B1B2B  texto principal y sidebar
- *    navy      #112A4B  cabeceras y títulos
- *    teal      #0E7C86  acción principal / señal
- *    ámbar     #E0A458  acentos, VU meter y pendientes
- *    coral     #D95D4F  peligro y alertas
- *    fondo     #EEF3F7  lienzo general
- *    superficie#FFFFFF  tarjetas y campos
- *    línea     #D7E2EA  bordes y separadores
- *
- *  La hoja se aplica a:
- *    - main-view.fxml
- *    - formulario-view.fxml
- *    - guia-estilos-view.fxml
- *    - artista-dialog.fxml
- *    - Alert / DialogPane del sistema
- *
- *  No se usan imágenes externas ni fuentes descargadas: el tema funciona
- *  sin conexión y con las fuentes del sistema.
- * ============================================================================
+ * AudioNorte · Tema visual base (I1)
+ * Hoja de estilos de la vista principal utilizada por la Tarea 14.
  */
 
 .root {
-    -an-tinta: #0B1B2B;
-    -an-navy: #112A4B;
-    -an-teal: #0E7C86;
-    -an-teal-claro: #14A3A8;
-    -an-teal-oscuro: #0A6870;
-    -an-ambar: #E0A458;
-    -an-coral: #D95D4F;
-    -an-fondo: #EEF3F7;
-    -an-superficie: #FFFFFF;
-    -an-superficie-alt: #FAFCFD;
-    -an-linea: #D7E2EA;
-    -an-linea-fuerte: #C3D4DF;
-    -an-texto: #1D2F3F;
-    -an-muted: #5C7080;
-    -an-muted-claro: #8296A5;
-    -an-menta: #E3F3EF;
-    -an-azul-suave: #E4F0F8;
-    -an-ambar-suave: #FBF0DF;
-    -an-coral-suave: #FBEDEB;
-    -an-exito: #1C6B45;
-    -an-error: #A33A2F;
-
-    -fx-font-family: "Segoe UI";
+    -fx-font-family: "Segoe UI", "Carlito", sans-serif;
     -fx-font-size: 13px;
-    -fx-text-fill: -an-texto;
-}
-
-/* ----------------------------------------------------------------------------
- * 1. Estructura general
- * ------------------------------------------------------------------------- */
-
-.raiz {
-    -fx-background-color: linear-gradient(to bottom right, #F7FAFC 0%, #EEF3F7 55%, #E8F0F5 100%);
-}
-
-.contenido {
-    -fx-background-color: transparent;
 }
 
 .label {
-    -fx-text-fill: -an-texto;
+    -fx-text-fill: #dbe7f3;
 }
 
-/* ----------------------------------------------------------------------------
- * 2. Barra lateral
- * ------------------------------------------------------------------------- */
-
-.sidebar {
-    -fx-background-color: linear-gradient(to bottom, #0B1B2B 0%, #112A4B 58%, #0E2438 100%);
-    -fx-border-color: transparent #0A1A29 transparent transparent;
-    -fx-border-width: 0 1 0 0;
+.raiz {
+    -fx-background-color: linear-gradient(to bottom right, #0b1220, #111c31);
 }
 
-.marca-bloque {
-    -fx-padding: 0 0 18 0;
-}
-
-.logo-marca {
-    -fx-background-color: linear-gradient(to bottom right, -an-teal, -an-teal-claro);
-    -fx-background-radius: 12;
-    -fx-effect: dropshadow(gaussian, rgba(14, 124, 134, 0.45), 12, 0, 0, 4);
-}
-
-.logo-texto {
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 15px;
-    -fx-font-weight: bold;
-}
-
-.marca-nombre {
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 19px;
-    -fx-font-weight: bold;
-}
-
-.marca-sub {
-    -fx-text-fill: #9FB6C6;
-    -fx-font-size: 10.5px;
-}
-
-.separador-sidebar {
-    -fx-padding: 0 0 10 0;
-}
-
-.separador-sidebar .line {
-    -fx-border-color: #24405A;
-    -fx-border-width: 1 0 0 0;
-}
-
-.sidebar-seccion {
-    -fx-text-fill: #6F8AA0;
-    -fx-font-size: 10.5px;
-    -fx-font-weight: bold;
-    -fx-padding: 16 8 6 8;
-}
-
-.sidebar .nav-item {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-background-radius: 8;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
-    -fx-text-fill: #C5D5E1;
-    -fx-font-size: 12.5px;
-    -fx-font-weight: normal;
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 10 12 10 12;
-    -fx-cursor: hand;
-}
-
-.sidebar .nav-item:hover {
-    -fx-background-color: #173852;
-    -fx-text-fill: #FFFFFF;
-}
-
-.sidebar .nav-item-activo {
-    -fx-background-color: -an-teal;
-    -fx-text-fill: #FFFFFF;
-    -fx-font-weight: bold;
-    -fx-effect: dropshadow(gaussian, rgba(14, 124, 134, 0.35), 10, 0, 0, 3);
-}
-
-.sidebar-tarjeta {
-    -fx-background-color: #173852;
-    -fx-background-radius: 10;
-    -fx-border-color: #24405A;
-    -fx-border-radius: 10;
-    -fx-padding: 12;
-}
-
-.sidebar-tarjeta-titulo {
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-}
-
-.sidebar-tarjeta-chip {
-    -fx-text-fill: -an-ambar;
-    -fx-font-size: 10px;
-    -fx-font-weight: bold;
-}
-
-.sidebar-tarjeta-texto {
-    -fx-text-fill: #B9CBD8;
-    -fx-font-size: 11px;
-}
-
-.sidebar-version {
-    -fx-text-fill: #6F8AA0;
-    -fx-font-size: 10px;
-    -fx-padding: 12 0 0 0;
-}
-
-/* ----------------------------------------------------------------------------
- * 3. Cabeceras y navegación
- * ------------------------------------------------------------------------- */
-
-.cabecera-principal {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: transparent transparent -an-linea transparent;
+.cabecera {
+    -fx-background-color: rgba(17, 28, 49, 0.96);
+    -fx-border-color: transparent transparent #1f2f4a transparent;
     -fx-border-width: 0 0 1 0;
-    -fx-padding: 16 26 16 26;
-    -fx-effect: dropshadow(gaussian, rgba(11, 27, 43, 0.05), 10, 0, 0, 3);
 }
 
-.barra-formulario {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: transparent transparent -an-linea transparent;
-    -fx-border-width: 0 0 1 0;
-    -fx-padding: 15 26 15 26;
-    -fx-effect: dropshadow(gaussian, rgba(11, 27, 43, 0.05), 10, 0, 0, 3);
-}
-
-.titulo-pagina {
-    -fx-text-fill: -an-tinta;
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-}
-
-.subtitulo-pagina {
-    -fx-text-fill: -an-muted;
-    -fx-font-size: 12.5px;
-}
-
-.buscador-caja {
-    -fx-background-color: #F4F7FA;
-    -fx-background-radius: 9;
-    -fx-border-color: -an-linea;
-    -fx-border-radius: 9;
-    -fx-padding: 0 10 0 10;
-}
-
-.buscador-caja .buscador {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
-    -fx-padding: 8 4 8 4;
-    -fx-pref-width: 235;
-    -fx-font-size: 12.5px;
-}
-
-.icono-buscar {
-    -fx-text-fill: -an-muted;
-    -fx-font-size: 17px;
-}
-
-.separador-vertical {
-    -fx-padding: 0 2 0 2;
-}
-
-.separador-vertical .line {
-    -fx-border-color: -an-linea;
-    -fx-border-width: 0 1 0 0;
-}
-
-/* ----------------------------------------------------------------------------
- * 4. Área de contenido y tarjetas
- * ------------------------------------------------------------------------- */
-
-.scroll-contenido {
-    -fx-background-color: transparent;
-    -fx-background: transparent;
-    -fx-border-color: transparent;
-    -fx-padding: 0;
-}
-
-.scroll-contenido > .viewport {
-    -fx-background-color: transparent;
-}
-
-.scroll-contenido > .corner {
-    -fx-background-color: transparent;
-}
-
-.pagina {
-    -fx-background-color: transparent;
-}
-
-.tarjeta {
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 14;
-    -fx-border-color: -an-linea;
-    -fx-border-radius: 14;
-    -fx-border-width: 1;
-    -fx-padding: 18;
-    -fx-effect: dropshadow(gaussian, rgba(11, 27, 43, 0.07), 16, 0, 0, 5);
-}
-
-.hero {
-    -fx-background-color: linear-gradient(to right, #FFFFFF 0%, #F2F9FA 100%);
-    -fx-border-color: #CFE3E6;
-}
-
-.hero-titulo {
-    -fx-text-fill: -an-navy;
-    -fx-font-size: 30px;
-    -fx-font-weight: bold;
-}
-
-.hero-texto {
-    -fx-text-fill: -an-muted;
-    -fx-font-size: 13.5px;
-}
-
-.hero-medidor {
-    -fx-background-color: #F2F8F9;
-    -fx-background-radius: 12;
-    -fx-border-color: #D5E7E9;
-    -fx-border-radius: 12;
-    -fx-padding: 14;
-}
-
-.hero-valor {
-    -fx-text-fill: -an-teal;
-    -fx-font-size: 28px;
-    -fx-font-weight: bold;
-}
-
-.ecualizador {
-    -fx-pref-height: 34;
-    -fx-padding: 4 0 0 0;
-}
-
-.ecualizador-barra {
-    -fx-pref-width: 6;
-    -fx-background-radius: 3;
-    -fx-background-color: linear-gradient(to top, -an-teal 0%, -an-teal-claro 55%, -an-ambar 100%);
-}
-
-.barra-1  { -fx-pref-height: 10; }
-.barra-2  { -fx-pref-height: 18; }
-.barra-3  { -fx-pref-height: 26; }
-.barra-4  { -fx-pref-height: 15; }
-.barra-5  { -fx-pref-height: 31; }
-.barra-6  { -fx-pref-height: 22; }
-.barra-7  { -fx-pref-height: 28; }
-.barra-8  { -fx-pref-height: 13; }
-.barra-9  { -fx-pref-height: 24; }
-.barra-10 { -fx-pref-height: 17; }
-
-/* ----------------------------------------------------------------------------
- * 5. Tarjetas de indicadores
- * ------------------------------------------------------------------------- */
-
-.stat-card {
-    -fx-padding: 16;
-}
-
-.stat-icono {
-    -fx-pref-width: 34;
-    -fx-pref-height: 34;
-    -fx-background-radius: 10;
-}
-
-.stat-icono-azul  { -fx-background-color: #16649A; }
-.stat-icono-ambar { -fx-background-color: #C98A3C; }
-.stat-icono-teal  { -fx-background-color: -an-teal; }
-.stat-icono-verde { -fx-background-color: #1C8C5A; }
-
-.stat-icono-texto {
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 15px;
-    -fx-font-weight: bold;
-}
-
-.stat-titulo {
-    -fx-text-fill: -an-muted;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-}
-
-.stat-valor {
-    -fx-text-fill: -an-tinta;
+.marca {
+    -fx-text-fill: #f5a623;
     -fx-font-size: 26px;
     -fx-font-weight: bold;
 }
 
-.stat-caption {
-    -fx-text-fill: -an-muted;
-    -fx-font-size: 11px;
+.subtitulo {
+    -fx-text-fill: #9fb3c8;
 }
 
-/* ----------------------------------------------------------------------------
- * 6. Tabla de solicitudes
- * ------------------------------------------------------------------------- */
-
-.tabla-card {
-    -fx-padding: 0;
-}
-
-.tabla-cabecera {
-    -fx-padding: 16 18 14 18;
-    -fx-border-color: transparent transparent -an-linea transparent;
-    -fx-border-width: 0 0 1 0;
-}
-
-.tabla-pie {
-    -fx-padding: 12 18 12 18;
-    -fx-background-color: #FBFCFD;
-    -fx-border-color: -an-linea transparent transparent transparent;
-    -fx-border-width: 1 0 0 0;
-    -fx-background-radius: 0 0 14 14;
-}
-
-.tabla-solicitudes {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-table-cell-border-color: transparent;
-    -fx-padding: 0;
-}
-
-.tabla-solicitudes .virtual-flow {
-    -fx-background-color: transparent;
-}
-
-.tabla-solicitudes .column-header-background {
-    -fx-background-color: -an-navy;
-}
-
-.tabla-solicitudes .column-header,
-.tabla-solicitudes .filler {
-    -fx-background-color: transparent;
-    -fx-size: 40;
-    -fx-border-color: transparent;
-}
-
-.tabla-solicitudes .column-header .label {
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 11.5px;
-    -fx-font-weight: bold;
-    -fx-alignment: CENTER_LEFT;
-}
-
-.tabla-solicitudes .table-row-cell {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: transparent transparent #EDF2F6 transparent;
-    -fx-border-width: 0 0 1 0;
-}
-
-.tabla-solicitudes .table-row-cell:odd {
-    -fx-background-color: -an-superficie-alt;
-}
-
-.tabla-solicitudes .table-row-cell:hover {
-    -fx-background-color: #F1F8F8;
-}
-
-.tabla-solicitudes .table-row-cell:selected {
-    -fx-background-color: #DCEFEA;
-}
-
-.tabla-solicitudes .table-cell {
-    -fx-text-fill: -an-texto;
-    -fx-padding: 9 10 9 10;
-    -fx-border-color: transparent;
-    -fx-font-size: 12px;
-}
-
-.tabla-solicitudes .table-row-cell:selected .table-cell {
-    -fx-text-fill: -an-tinta;
-}
-
-.tabla-solicitudes .placeholder .label,
-.placeholder-tabla {
-    -fx-text-fill: -an-muted;
-    -fx-font-size: 12.5px;
-}
-
-.celda-valor {
-    -fx-alignment: CENTER-RIGHT;
-    -fx-text-fill: -an-teal;
-    -fx-font-weight: bold;
-}
-
-.celda-centrada {
-    -fx-alignment: CENTER;
-}
-
-/* ----------------------------------------------------------------------------
- * 7. Chips, etiquetas y mensajes
- * ------------------------------------------------------------------------- */
-
-.chip {
-    -fx-background-radius: 999;
-    -fx-padding: 4 9 4 9;
-    -fx-font-size: 10.5px;
-    -fx-font-weight: bold;
-}
-
-.chip-acento {
-    -fx-text-fill: #8A5A16;
-    -fx-background-color: -an-ambar-suave;
-}
-
-.chip-requisito {
-    -fx-text-fill: #0B6B63;
-    -fx-background-color: -an-menta;
-}
-
-.chip-suave {
-    -fx-text-fill: #4D6373;
-    -fx-background-color: #EEF3F7;
-}
-
-.chip-grabacion {
-    -fx-text-fill: #155E8A;
-    -fx-background-color: -an-azul-suave;
-}
-
-.chip-mezcla {
-    -fx-text-fill: #7A4A8E;
-    -fx-background-color: #F3E8F7;
-}
-
-.chip-estado {
-    -fx-background-radius: 999;
+.etiqueta-tarea {
+    -fx-text-fill: #7dd3fc;
+    -fx-background-color: #0f2a3d;
     -fx-padding: 4 10 4 10;
-    -fx-font-size: 10.5px;
-    -fx-font-weight: bold;
-}
-
-.estado-pendiente {
-    -fx-text-fill: #8A5A16;
-    -fx-background-color: -an-ambar-suave;
-}
-
-.estado-proceso {
-    -fx-text-fill: #155E8A;
-    -fx-background-color: -an-azul-suave;
-}
-
-.estado-finalizada {
-    -fx-text-fill: #1C6B45;
-    -fx-background-color: #E4F4ED;
-}
-
-.etiqueta-campo {
-    -fx-text-fill: -an-navy;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-}
-
-.etiqueta-mini {
-    -fx-text-fill: -an-muted;
-    -fx-font-size: 10.5px;
-    -fx-font-weight: bold;
+    -fx-background-radius: 12;
 }
 
 .titulo-seccion {
-    -fx-text-fill: -an-navy;
+    -fx-text-fill: #e6edf7;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
 }
 
-.ayuda {
-    -fx-text-fill: -an-muted;
-    -fx-font-size: 11.5px;
+.contador {
+    -fx-text-fill: #9fb3c8;
 }
 
 .mensaje {
-    -fx-text-fill: -an-texto;
-    -fx-font-size: 12px;
+    -fx-text-fill: #9fb3c8;
 }
 
-.mensaje-error {
-    -fx-text-fill: -an-error;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-}
+/* ------------------------- Tabla ------------------------- */
 
-.mensaje-ok {
-    -fx-text-fill: -an-teal;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-}
-
-.valor-grande {
-    -fx-text-fill: -an-teal;
-    -fx-font-size: 30px;
-    -fx-font-weight: bold;
-}
-
-.resumen-artista {
-    -fx-text-fill: -an-navy;
-    -fx-font-size: 15px;
-    -fx-font-weight: bold;
-}
-
-.separador-suave {
-    -fx-padding: 2 0 2 0;
-}
-
-.separador-suave .line {
-    -fx-border-color: -an-linea;
-    -fx-border-width: 1 0 0 0;
-}
-
-/* ----------------------------------------------------------------------------
- * 8. Formularios
- * ------------------------------------------------------------------------- */
-
-.formulario-layout {
-    -fx-background-color: transparent;
-}
-
-.columna-resumen {
-    -fx-background-color: transparent;
-}
-
-.resumen-card {
-    -fx-background-color: linear-gradient(to bottom, #FFFFFF 0%, #F4FAFA 100%);
-    -fx-border-color: #CFE3E6;
-}
-
-.ayuda-card {
-    -fx-background-color: #F7FAFC;
-}
-
-.panel-tipo {
-    -fx-background-color: #FFFFFF;
-}
-
-.panel-propio {
-    -fx-background-color: #EAF7F4;
+.table-view {
+    -fx-background-color: #0f1a2b;
+    -fx-control-inner-background: #0f1a2b;
+    -fx-table-cell-border-color: #1f2f4a;
     -fx-background-radius: 10;
-    -fx-border-color: #BFE3D9;
+    -fx-border-color: #1f2f4a;
     -fx-border-radius: 10;
-    -fx-padding: 12;
 }
 
-.acciones-formulario {
-    -fx-padding: 4 0 0 0;
+.table-view .column-header-background {
+    -fx-background-color: #16253c;
+    -fx-background-radius: 10 10 0 0;
 }
 
-/* ----------------------------------------------------------------------------
- * 9. Campos de entrada
- * ------------------------------------------------------------------------- */
-
-.text-field,
-.combo-box {
-    -fx-background-color: #FFFFFF;
-    -fx-text-fill: -an-tinta;
-    -fx-prompt-text-fill: #8A9AA8;
-    -fx-background-radius: 8;
-    -fx-border-color: #CDDCE6;
-    -fx-border-radius: 8;
-    -fx-border-width: 1;
-    -fx-padding: 8 10 8 10;
-    -fx-font-size: 12.5px;
-}
-
-.text-field:focused,
-.combo-box:focused {
-    -fx-border-color: -an-teal;
-    -fx-border-width: 2;
-    -fx-effect: dropshadow(gaussian, rgba(14, 124, 134, 0.18), 8, 0, 0, 0);
-}
-
-.combo-box .list-cell {
-    -fx-text-fill: -an-tinta;
+.table-view .column-header,
+.table-view .filler {
     -fx-background-color: transparent;
+    -fx-size: 38;
 }
 
-.combo-box .arrow {
-    -fx-background-color: -an-muted;
+.table-view .column-header .label {
+    -fx-text-fill: #cfe2f3;
+    -fx-font-weight: bold;
 }
 
-.combo-box .arrow-button {
-    -fx-background-color: transparent;
+.table-row-cell {
+    -fx-background-color: #0f1a2b;
+    -fx-border-color: transparent transparent #16253c transparent;
+    -fx-border-width: 0 0 1 0;
 }
 
-.combo-box-popup .list-view {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #CDDCE6;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-effect: dropshadow(gaussian, rgba(11, 27, 43, 0.14), 14, 0, 0, 5);
+.table-row-cell:odd {
+    -fx-background-color: #111f34;
 }
 
-.combo-box-popup .list-cell {
-    -fx-background-color: #FFFFFF;
-    -fx-text-fill: -an-tinta;
+.table-row-cell:selected {
+    -fx-background-color: #1f6feb;
+}
+
+.table-cell {
+    -fx-text-fill: #dbe7f3;
     -fx-padding: 8 10 8 10;
 }
 
-.combo-box-popup .list-cell:hover,
-.combo-box-popup .list-cell:filled:selected {
-    -fx-background-color: -an-menta;
-    -fx-text-fill: -an-tinta;
+.table-view .placeholder .label {
+    -fx-text-fill: #7f93a8;
 }
 
-.check-box {
-    -fx-text-fill: -an-tinta;
-    -fx-font-size: 12.5px;
+/* Estados de la solicitud */
+
+.estado-pendiente {
+    -fx-text-fill: #f5c26b;
+    -fx-font-weight: bold;
 }
 
-.check-box .box {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #CDDCE6;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
+.estado-en-proceso {
+    -fx-text-fill: #7dd3fc;
+    -fx-font-weight: bold;
 }
 
-.check-box:selected .box {
-    -fx-background-color: -an-menta;
-    -fx-border-color: -an-teal;
+.estado-finalizada {
+    -fx-text-fill: #86efac;
+    -fx-font-weight: bold;
 }
 
-.check-box:selected .mark {
-    -fx-background-color: -an-teal;
+/* ------------------------- Campos ------------------------- */
+
+.text-field {
+    -fx-background-color: #0b1424;
+    -fx-text-fill: #e6edf7;
+    -fx-prompt-text-fill: #71869c;
+    -fx-background-radius: 8;
+    -fx-border-color: #24395a;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12 8 12;
 }
 
-.progress-bar .track {
-    -fx-background-color: #E5EDF2;
-    -fx-background-radius: 4;
+.text-field:focused {
+    -fx-border-color: #f5a623;
 }
 
-.progress-bar .bar {
-    -fx-background-color: linear-gradient(to right, -an-teal 0%, -an-ambar 100%);
-    -fx-background-radius: 4;
-}
-
-/* ----------------------------------------------------------------------------
- * 10. Botones
- * ------------------------------------------------------------------------- */
+/* ------------------------- Botones ------------------------- */
 
 .button {
     -fx-background-radius: 8;
-    -fx-border-radius: 8;
-    -fx-border-width: 0;
-    -fx-padding: 8 14 8 14;
-    -fx-font-size: 12.5px;
+    -fx-padding: 8 16 8 16;
     -fx-font-weight: bold;
     -fx-cursor: hand;
 }
 
 .btn-primario {
-    -fx-background-color: -an-teal;
-    -fx-text-fill: #FFFFFF;
+    -fx-background-color: #f5a623;
+    -fx-text-fill: #101828;
 }
 
 .btn-primario:hover {
-    -fx-background-color: #0F929C;
-}
-
-.btn-primario:pressed {
-    -fx-background-color: -an-teal-oscuro;
-}
-
-.btn-primario:focused {
-    -fx-effect: dropshadow(gaussian, rgba(14, 124, 134, 0.50), 10, 0, 0, 0);
+    -fx-background-color: #ffc04d;
 }
 
 .btn-secundario {
-    -fx-background-color: #16649A;
-    -fx-text-fill: #FFFFFF;
+    -fx-background-color: #1b2b45;
+    -fx-text-fill: #cfe2f3;
 }
 
 .btn-secundario:hover {
-    -fx-background-color: #1C78B5;
-}
-
-.btn-secundario:pressed {
-    -fx-background-color: #11527E;
-}
-
-.btn-secundario:focused {
-    -fx-effect: dropshadow(gaussian, rgba(22, 100, 154, 0.45), 10, 0, 0, 0);
-}
-
-.btn-fantasma {
-    -fx-background-color: transparent;
-    -fx-text-fill: -an-teal;
-    -fx-border-color: #C9DDE2;
-    -fx-border-width: 1;
-}
-
-.btn-fantasma:hover {
-    -fx-background-color: -an-menta;
-    -fx-border-color: #9CCFC9;
-}
-
-.btn-fantasma:focused {
-    -fx-border-color: -an-teal;
-}
-
-.btn-peligro-suave {
-    -fx-background-color: -an-coral-suave;
-    -fx-text-fill: -an-error;
-    -fx-border-color: #F0C9C4;
-    -fx-border-width: 1;
-}
-
-.btn-peligro-suave:hover {
-    -fx-background-color: #F7DBD7;
+    -fx-background-color: #24395a;
 }
 
 .btn-peligro {
-    -fx-background-color: #B42318;
-    -fx-text-fill: #FFFFFF;
+    -fx-background-color: #b42318;
+    -fx-text-fill: white;
 }
 
 .btn-peligro:hover {
-    -fx-background-color: -an-coral;
-}
-
-.btn-cabecera {
-    -fx-padding: 9 16 9 16;
+    -fx-background-color: #d92d20;
 }
 
 .button:disabled {
     -fx-opacity: 0.45;
 }
 
-/* ----------------------------------------------------------------------------
- * 11. Diálogos y alertas
- * ------------------------------------------------------------------------- */
+.barra-acciones {
+    -fx-background-color: rgba(17, 28, 49, 0.96);
+    -fx-border-color: #1f2f4a transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ------------------------- Diálogos ------------------------- */
 
 .dialog-pane {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: #111c31;
 }
 
 .dialog-pane .header-panel {
-    -fx-background-color: linear-gradient(to right, -an-navy 0%, #16649A 100%);
+    -fx-background-color: #16253c;
 }
 
-.dialog-pane .header-panel .label {
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-}
-
-.dialog-pane .content.label,
 .dialog-pane .label {
-    -fx-text-fill: -an-texto;
-    -fx-font-size: 12.5px;
+    -fx-text-fill: #e6edf7;
 }
 
 .dialog-pane .button-bar .button {
-    -fx-background-color: -an-teal;
-    -fx-text-fill: #FFFFFF;
-    -fx-background-radius: 8;
-    -fx-padding: 7 14 7 14;
-    -fx-font-weight: bold;
+    -fx-background-color: #f5a623;
+    -fx-text-fill: #101828;
 }
 
 .dialog-pane .button-bar .button:hover {
-    -fx-background-color: #0F929C;
+    -fx-background-color: #ffc04d;
 }
 
-.dialogo-audionorte {
-    -fx-background-color: #FFFFFF;
+/* ------------------------- Formulario secundario ------------------------- */
+
+.titulo-formulario {
+    -fx-text-fill: #f5a623;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
 }
 
-.dialogo-audionorte .header-panel {
-    -fx-background-color: linear-gradient(to right, -an-navy 0%, #16649A 100%);
+.scroll-contenido,
+.scroll-contenido > .viewport,
+.scroll-contenido > .corner {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
 }
 
-.dialogo-contenido {
-    -fx-padding: 18;
+.formulario-contenido {
+    -fx-background-color: transparent;
 }
 
-/* ----------------------------------------------------------------------------
- * 12. Guía de estilos
- * ------------------------------------------------------------------------- */
-
-.swatch-card {
-    -fx-pref-width: 142;
-    -fx-padding: 10;
+.tarjeta {
+    -fx-background-color: #111f34;
+    -fx-background-radius: 12;
+    -fx-border-color: #1f2f4a;
+    -fx-border-radius: 12;
+    -fx-padding: 16;
 }
 
-.swatch {
-    -fx-pref-height: 48;
-    -fx-background-radius: 8;
-    -fx-border-color: -an-linea;
-    -fx-border-radius: 8;
-}
-
-.swatch-tinta      { -fx-background-color: #0B1B2B; }
-.swatch-navy       { -fx-background-color: #112A4B; }
-.swatch-teal       { -fx-background-color: #0E7C86; }
-.swatch-ambar      { -fx-background-color: #E0A458; }
-.swatch-coral      { -fx-background-color: #D95D4F; }
-.swatch-fondo      { -fx-background-color: #EEF3F7; }
-.swatch-superficie { -fx-background-color: #FFFFFF; }
-.swatch-linea      { -fx-background-color: #D7E2EA; }
-
-.swatch-nombre {
-    -fx-text-fill: -an-navy;
+.etiqueta-campo {
+    -fx-text-fill: #cfe2f3;
     -fx-font-size: 12px;
     -fx-font-weight: bold;
 }
 
-.swatch-hex {
-    -fx-text-fill: -an-teal;
-    -fx-font-family: "Consolas";
-    -fx-font-size: 11px;
-}
-
-.muestra-h1 {
-    -fx-text-fill: -an-navy;
-    -fx-font-size: 26px;
-    -fx-font-weight: bold;
-}
-
-.muestra-h2 {
-    -fx-text-fill: -an-navy;
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-}
-
-.muestra-body {
-    -fx-text-fill: -an-texto;
-    -fx-font-size: 13.5px;
-}
-
-.muestra-caption {
-    -fx-text-fill: -an-muted;
+.etiqueta-mini {
+    -fx-text-fill: #7f93a8;
     -fx-font-size: 10.5px;
     -fx-font-weight: bold;
 }
 
-.codigo-css {
-    -fx-text-fill: -an-teal;
-    -fx-font-family: "Consolas";
+.ayuda {
+    -fx-text-fill: #9fb3c8;
     -fx-font-size: 11.5px;
 }
 
-.copiar-card {
-    -fx-background-color: #F2F8F9;
-    -fx-border-color: #CFE3E6;
+.chip-suave {
+    -fx-text-fill: #cfe2f3;
+    -fx-background-color: #1b2b45;
+    -fx-background-radius: 999;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
 }
 
-/* ----------------------------------------------------------------------------
- * 13. Barras de desplazamiento
- * ------------------------------------------------------------------------- */
-
-.scroll-bar:vertical,
-.scroll-bar:horizontal {
-    -fx-background-color: transparent;
+.panel-propio {
+    -fx-background-color: #0f2a3d;
+    -fx-background-radius: 10;
+    -fx-border-color: #1f4a5c;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
 }
 
-.scroll-bar .track {
-    -fx-background-color: transparent;
+.valor-grande {
+    -fx-text-fill: #f5a623;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
 }
 
-.scroll-bar .thumb {
-    -fx-background-color: #B9CBD8;
-    -fx-background-radius: 6;
+.resumen-artista {
+    -fx-text-fill: #e6edf7;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
 }
 
-.scroll-bar .thumb:hover {
-    -fx-background-color: #8FA9BB;
+.mensaje-error {
+    -fx-text-fill: #fca5a5;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
 }
 
-.scroll-bar .increment-button,
-.scroll-bar .decrement-button {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
+.mensaje-ok {
+    -fx-text-fill: #86efac;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
 }
 
-.scroll-bar .increment-arrow,
-.scroll-bar .decrement-arrow {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
-}
-
-/* ----------------------------------------------------------------------------
- * 14. Tooltips y utilidades
- * ------------------------------------------------------------------------- */
-
-.tooltip {
-    -fx-background-color: -an-tinta;
-    -fx-text-fill: #FFFFFF;
-    -fx-background-radius: 6;
-    -fx-padding: 6 9 6 9;
-    -fx-font-size: 11px;
-}
-
-.pie-pagina {
+.acciones-formulario {
     -fx-padding: 2 0 0 0;
+}
+
+.combo-box {
+    -fx-background-color: #0b1424;
+    -fx-background-radius: 8;
+    -fx-border-color: #24395a;
+    -fx-border-radius: 8;
+    -fx-padding: 2 4 2 4;
+}
+
+.combo-box:focused {
+    -fx-border-color: #f5a623;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #e6edf7;
+    -fx-background-color: transparent;
+    -fx-padding: 6 8 6 8;
+}
+
+.combo-box .arrow,
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #111f34;
+    -fx-border-color: #24395a;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #111f34;
+    -fx-text-fill: #e6edf7;
+    -fx-padding: 7 10 7 10;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #1f6feb;
+    -fx-text-fill: #ffffff;
+}
+
+.estado-proceso {
+    -fx-text-fill: #7dd3fc;
+    -fx-font-weight: bold;
+}
+
+.placeholder-tabla {
+    -fx-text-fill: #7f93a8;
+}
+
+.dialogo-audionorte {
+    -fx-background-color: #111c31;
+}
+
+.dialogo-contenido {
+    -fx-padding: 18;
 }

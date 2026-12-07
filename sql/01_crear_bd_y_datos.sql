@@ -59,9 +59,11 @@ CREATE TABLE orden_audio (
         REFERENCES artista (id_artista)
         ON UPDATE CASCADE
         ON DELETE RESTRICT,
+    -- Sin ON UPDATE CASCADE: MariaDB/MySQL no permite modificar en cascada una
+    -- columna que participa en un CHECK (ck_orden_campos_tipo). El catálogo de
+    -- tipos es fijo, por lo que la clave nunca cambia.
     CONSTRAINT fk_orden_tipo FOREIGN KEY (tipo_id)
         REFERENCES tipo_orden (id_tipo)
-        ON UPDATE CASCADE
         ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 

@@ -14,6 +14,8 @@ import java.net.URL;
 public class App extends Application {
 
     public static final String VISTA_PRINCIPAL = "/cl/duoc/audionorte/view/main-view.fxml";
+    public static final String VISTA_FORMULARIO = "/cl/duoc/audionorte/view/formulario-view.fxml";
+    public static final String VISTA_ARTISTA = "/cl/duoc/audionorte/view/artista-dialog.fxml";
     public static final String HOJA_ESTILOS = "/cl/duoc/audionorte/css/audionorte.css";
 
     @Override

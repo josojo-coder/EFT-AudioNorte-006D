@@ -1,6 +1,6 @@
 package cl.duoc.audionorte.exception;
 
-public class ValidacionException extends RuntimeException {
+public class ValidacionException extends IllegalArgumentException {
 
     public ValidacionException(String mensaje) {
         super(mensaje);

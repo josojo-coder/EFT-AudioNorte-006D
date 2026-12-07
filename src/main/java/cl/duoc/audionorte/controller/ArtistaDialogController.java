@@ -5,11 +5,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-/**
- * Controlador del dialogo de alta de artista (Tarea 13).
- * Forma parte de la demostracion de que la hoja CSS tambien se aplica a
- * dialogos y formularios secundarios.
- */
 public class ArtistaDialogController {
 
     @FXML private TextField txtCodigo;
@@ -23,11 +18,6 @@ public class ArtistaDialogController {
         txtCodigo.setText(codigo);
     }
 
-    /**
-     * Construye el artista usando las validaciones del modelo.
-     * Si los datos no son validos, propaga la excepcion para que el dialogo
-     * permanezca abierto y muestre el mensaje.
-     */
     public void validarYConstruir() {
         lblError.setText("");
         String codigo = txtCodigo.getText() == null ? "" : txtCodigo.getText().trim();

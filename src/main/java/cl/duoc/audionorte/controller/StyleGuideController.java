@@ -8,11 +8,6 @@ import javafx.scene.input.ClipboardContent;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 
-/**
- * Controlador de la guía de estilos.
- * Permite revisar la paleta, la tipografía y los componentes del tema, y
- * copiar la ruta de la hoja CSS para integrarla en el proyecto definitivo.
- */
 public class StyleGuideController {
 
     @FXML private Label lblCopiado;

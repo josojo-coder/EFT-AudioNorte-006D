@@ -28,14 +28,6 @@ import java.net.URL;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-/**
- * Controlador del formulario secundario de la Tarea 13.
- *
- * <p>La vista se usa para comprobar que la hoja CSS tambien cubre formularios
- * secundarios: campos, paneles condicionales, chips, botones, mensajes de
- * validacion y un dialogo de alta de artista. La logica se mantiene en memoria
- * y se adapta al modelo actual del repositorio (texto y constructores con id).</p>
- */
 public class FormularioController {
 
     private static final String TIPO_GRABACION = "Grabacion";
@@ -100,10 +92,6 @@ public class FormularioController {
         aplicarTipo(null);
     }
 
-    /**
-     * Recibe la lista compartida, los artistas disponibles, el codigo sugerido
-     * y, opcionalmente, el tipo preseleccionado desde el panel principal.
-     */
     public void setContexto(ObservableList<OrdenAudio> solicitudes,
                             ObservableList<Artista> artistas,
                             String codigoSugerido,
@@ -336,7 +324,6 @@ public class FormularioController {
                     try {
                         mayor = Math.max(mayor, Integer.parseInt(codigo.substring(4)));
                     } catch (NumberFormatException ignorado) {
-                        // Un codigo invalido no impide calcular el siguiente.
                     }
                 }
             }

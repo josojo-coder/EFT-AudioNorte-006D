@@ -33,14 +33,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-/**
- * Controlador del panel principal de AudioNorte (Tarea 13 integrada).
- *
- * <p>Esta vista comprueba que el tema CSS se aplica a una pantalla completa con
- * navegacion, tarjetas, tabla, chips de estado y botones. Los datos son
- * ficticios y viven en memoria: la persistencia real corresponde al DAO y al
- * Repository existentes en el repositorio.</p>
- */
 public class MainController {
 
     private static final String VISTA_FORMULARIO = "/cl/duoc/audionorte/view/formulario-view.fxml";
@@ -434,7 +426,6 @@ public class MainController {
                 try {
                     mayor = Math.max(mayor, Integer.parseInt(codigo.substring(4)));
                 } catch (NumberFormatException ignorado) {
-                    // Un codigo invalido no impide calcular el siguiente.
                 }
             }
         }
@@ -455,7 +446,6 @@ public class MainController {
         return MONEDA.format(valor);
     }
 
-    /** Solo para pruebas de la entrega. */
     public List<String> codigosVisibles() {
         return solicitudesFiltradas.stream()
                 .map(OrdenAudio::getCodigo)

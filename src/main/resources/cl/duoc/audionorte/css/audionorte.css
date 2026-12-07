@@ -1,31 +1,3 @@
-/*
- * ============================================================================
- *  AUDIONORTE · HOJA DE ESTILOS PROPIA
- *  Tarea 13 · RF7 (CSS en todas las vistas) · I1 (tema visual del contexto)
- * ============================================================================
- *
- *  Paleta inspirada en una sala de producción sonora:
- *    tinta     #0B1B2B  texto principal y sidebar
- *    navy      #112A4B  cabeceras y títulos
- *    teal      #0E7C86  acción principal / señal
- *    ámbar     #E0A458  acentos, VU meter y pendientes
- *    coral     #D95D4F  peligro y alertas
- *    fondo     #EEF3F7  lienzo general
- *    superficie#FFFFFF  tarjetas y campos
- *    línea     #D7E2EA  bordes y separadores
- *
- *  La hoja se aplica a:
- *    - main-view.fxml
- *    - formulario-view.fxml
- *    - guia-estilos-view.fxml
- *    - artista-dialog.fxml
- *    - Alert / DialogPane del sistema
- *
- *  No se usan imágenes externas ni fuentes descargadas: el tema funciona
- *  sin conexión y con las fuentes del sistema.
- * ============================================================================
- */
-
 .root {
     -an-tinta: #0B1B2B;
     -an-navy: #112A4B;
@@ -54,10 +26,6 @@
     -fx-text-fill: -an-texto;
 }
 
-/* ----------------------------------------------------------------------------
- * 1. Estructura general
- * ------------------------------------------------------------------------- */
-
 .raiz {
     -fx-background-color: linear-gradient(to bottom right, #F7FAFC 0%, #EEF3F7 55%, #E8F0F5 100%);
 }
@@ -69,10 +37,6 @@
 .label {
     -fx-text-fill: -an-texto;
 }
-
-/* ----------------------------------------------------------------------------
- * 2. Barra lateral
- * ------------------------------------------------------------------------- */
 
 .sidebar {
     -fx-background-color: linear-gradient(to bottom, #0B1B2B 0%, #112A4B 58%, #0E2438 100%);
@@ -180,10 +144,6 @@
     -fx-padding: 12 0 0 0;
 }
 
-/* ----------------------------------------------------------------------------
- * 3. Cabeceras y navegación
- * ------------------------------------------------------------------------- */
-
 .cabecera-principal {
     -fx-background-color: #FFFFFF;
     -fx-border-color: transparent transparent -an-linea transparent;
@@ -242,10 +202,6 @@
     -fx-border-color: -an-linea;
     -fx-border-width: 0 1 0 0;
 }
-
-/* ----------------------------------------------------------------------------
- * 4. Área de contenido y tarjetas
- * ------------------------------------------------------------------------- */
 
 .scroll-contenido {
     -fx-background-color: transparent;
@@ -328,10 +284,6 @@
 .barra-9  { -fx-pref-height: 24; }
 .barra-10 { -fx-pref-height: 17; }
 
-/* ----------------------------------------------------------------------------
- * 5. Tarjetas de indicadores
- * ------------------------------------------------------------------------- */
-
 .stat-card {
     -fx-padding: 16;
 }
@@ -369,10 +321,6 @@
     -fx-text-fill: -an-muted;
     -fx-font-size: 11px;
 }
-
-/* ----------------------------------------------------------------------------
- * 6. Tabla de solicitudes
- * ------------------------------------------------------------------------- */
 
 .tabla-card {
     -fx-padding: 0;
@@ -465,10 +413,6 @@
 .celda-centrada {
     -fx-alignment: CENTER;
 }
-
-/* ----------------------------------------------------------------------------
- * 7. Chips, etiquetas y mensajes
- * ------------------------------------------------------------------------- */
 
 .chip {
     -fx-background-radius: 999;
@@ -585,10 +529,6 @@
     -fx-border-width: 1 0 0 0;
 }
 
-/* ----------------------------------------------------------------------------
- * 8. Formularios
- * ------------------------------------------------------------------------- */
-
 .formulario-layout {
     -fx-background-color: transparent;
 }
@@ -621,10 +561,6 @@
 .acciones-formulario {
     -fx-padding: 4 0 0 0;
 }
-
-/* ----------------------------------------------------------------------------
- * 9. Campos de entrada
- * ------------------------------------------------------------------------- */
 
 .text-field,
 .combo-box {
@@ -709,10 +645,6 @@
     -fx-background-color: linear-gradient(to right, -an-teal 0%, -an-ambar 100%);
     -fx-background-radius: 4;
 }
-
-/* ----------------------------------------------------------------------------
- * 10. Botones
- * ------------------------------------------------------------------------- */
 
 .button {
     -fx-background-radius: 8;
@@ -802,10 +734,6 @@
     -fx-opacity: 0.45;
 }
 
-/* ----------------------------------------------------------------------------
- * 11. Diálogos y alertas
- * ------------------------------------------------------------------------- */
-
 .dialog-pane {
     -fx-background-color: #FFFFFF;
 }
@@ -849,10 +777,6 @@
 .dialogo-contenido {
     -fx-padding: 18;
 }
-
-/* ----------------------------------------------------------------------------
- * 12. Guía de estilos
- * ------------------------------------------------------------------------- */
 
 .swatch-card {
     -fx-pref-width: 142;
@@ -921,10 +845,6 @@
     -fx-border-color: #CFE3E6;
 }
 
-/* ----------------------------------------------------------------------------
- * 13. Barras de desplazamiento
- * ------------------------------------------------------------------------- */
-
 .scroll-bar:vertical,
 .scroll-bar:horizontal {
     -fx-background-color: transparent;
@@ -954,10 +874,6 @@
     -fx-background-color: transparent;
     -fx-padding: 0;
 }
-
-/* ----------------------------------------------------------------------------
- * 14. Tooltips y utilidades
- * ------------------------------------------------------------------------- */
 
 .tooltip {
     -fx-background-color: -an-tinta;

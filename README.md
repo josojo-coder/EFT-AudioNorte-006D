@@ -30,19 +30,24 @@ docs/MER.md                     Modelo entidad-relación y normalización
 sql/                            Script de creación, datos ficticios y verificación
 src/main/java/cl/duoc/audionorte/
   App.java / Launcher.java      Arranque JavaFX
-  controller/                   MainController, FormularioController, StyleGuideController, ArtistaDialogController
+  controller/                   MainController (único controlador: principal, formulario y artista)
   model/                        Artista, OrdenAudio, Grabacion, Mezcla, Resumible
   dao/                          Contrato DAO e implementación MySQL
-  repository/                   Fachada de negocio e inyección del DAO
+  repository/                   Interfaz OrdenAudioRepository + implementación
   database/                     Conexión JDBC centralizada
   exception/                    Excepciones de negocio
 src/main/resources/cl/duoc/audionorte/
-  css/audionorte.css            Hoja de estilos única del tema (T13)
-  view/                         main-view, formulario-view, guia-estilos-view, artista-dialog
+  css/audionorte.css            Hoja de estilos única (vista principal, formulario y diálogo)
+  view/                         main-view, formulario-view y artista-dialog
   config/bd.properties          Configuración de conexión
-src/test/java/                  Pruebas de modelo sin frameworks externos
-docs/                           MER, checklist P1 y capturas de evidencia (T11-T13)
+src/test/java/                  Pruebas JUnit 5 del modelo y del repositorio
+docs/                           MER y checklist P1 (las capturas viven en el repositorio)
 ```
+
+Toda la lógica de interfaz vive en `MainController`. La vista principal,
+el formulario y el diálogo de artista se cargan desde sus FXML; los dos
+últimos no declaran `fx:controller`, y `MainController` obtiene sus controles
+desde el namespace de `FXMLLoader` y registra las acciones por código.
 
 ## Base de datos
 
@@ -81,28 +86,67 @@ El esquema usa el patrón de **tabla principal + catálogo de tipos**:
 ### Participante 2 (interfaz, controladores y entrega)
 
 - [x] T11. Vista principal FXML con `TableView`, columnas, botones y búsqueda.
-- [x] T12. Vista secundaria FXML con campos comunes, paneles por tipo y alta de artista.
-- [x] T13. Hoja CSS única, guía de estilos, diálogo y evidencias visuales.
+- [x] T12. Formulario secundario para registrar solicitudes y artistas (layout cableado por `MainController`).
+- [x] T13. Hoja de estilos única aplicada a la vista principal, el formulario y el diálogo.
+- [x] T14. `MainController` único con `initialize()`, `ObservableList` desde el repositorio y columnas configuradas.
+- [x] T15. Registro de solicitudes con validaciones del modelo y persistencia MySQL.
+- [x] T16. Edición de solicitudes con código y tipo bloqueados.
+- [x] T17. Eliminación con confirmación y respeto de la regla R1.
+- [x] T18. Avance secuencial de estado y recarga de la tabla.
 
-Pendiente: T14 en adelante (integración DAO/Repository en los controladores,
-edición/eliminación/avance de estados y empaquetado final).
+La aplicación integra el CRUD completo sobre MySQL. Si la base no está
+disponible, la vista principal se abre con la tabla vacía y muestra el error en
+la barra inferior.
 
-## Pruebas del modelo
+## Pruebas
 
-`PruebasModelo` no requiere MySQL ni frameworks externos. Verifica los ejemplos
-de cálculo del enunciado ($3.000 y $12.000), las validaciones y el bloqueo R1.
+Las pruebas están escritas con **JUnit 5** y se ejecutan con Maven Surefire.
 
-Desde IntelliJ IDEA: abrir `src/test/java/cl/duoc/audionorte/PruebasModelo.java`
-y ejecutar su método `main`.
-
-Desde PowerShell, en la raíz del proyecto:
+| Prueba | Cobertura | Requiere MySQL |
+|---|---|---|
+| `PruebasModeloTest` | Cálculos C2, validaciones C5–C7, estados C6, regla R1, búsqueda RF3 y CRUD del Repository. | No (DAO en memoria) |
+| `CargaVistasTest` | Las tres vistas FXML cargan y todos los `fx:id` existen en el namespace. | No |
+| `ConexionMySqlTest` | Conexión JDBC real, lectura de datos ficticios y CRUD completo con limpieza. | Sí (gated) |
 
 ```powershell
-mvn clean test-compile
-java -cp "target\test-classes;target\classes" cl.duoc.audionorte.PruebasModelo
+mvn clean test
 ```
 
-Resultado esperado: `Pruebas aprobadas: 35`, `Pruebas fallidas: 0`.
+Resultado esperado sin MySQL: `Tests run: 17, Failures: 0, Errors: 0, Skipped: 2`
+(las dos de integración se omiten) y `BUILD SUCCESS`.
+
+Para ejecutar también la integración real, con el script SQL ya aplicado:
+
+```powershell
+$env:AUDIONORTE_MYSQL="true"
+mvn clean test
+```
+
+Resultado esperado: `Tests run: 17, Failures: 0, Errors: 0, Skipped: 0` y
+`BUILD SUCCESS`.
+
+## Cumplimiento del caso 04 (R1 / I1)
+
+| Requisito | Dónde se cumple |
+|---|---|
+| C1. `OrdenAudio` abstracta + `Grabacion`/`Mezcla` | `model/OrdenAudio.java`, `model/Grabacion.java`, `model/Mezcla.java`. |
+| C2. `calcularValor()` polimórfico | Redefinido en ambos subtipos; probado con los ejemplos $3.000, $12.000, $200 y $4.000. |
+| C3. Interfaz `Resumible` | `model/Resumible.java`; implementada por los dos subtipos. |
+| C4. `Artista` 1:N y datos ficticios | `model/Artista.java`, tabla `artista`, datos del script SQL. |
+| C5. Código `AUD-0000` único e inmutable | Validación en el modelo y en `OrdenAudioRepositoryImpl`. |
+| C6. Estados y avance secuencial | `OrdenAudio.PENDIENTE/EN_PROCESO/FINALIZADA`. |
+| C7. Validaciones y excepciones específicas | Constructores, `Setters` y `ValidacionException`; errores mostrados en la UI. |
+| C8. Datos ficticios, sin servicios externos | Script SQL y artistas de ejemplo. |
+| RF1. Registro en vista secundaria | Formulario FXML + `MainController.FormularioVista`; artista existente o nuevo. |
+| RF2. `TableView` con cinco columnas | `main-view.fxml` + `configurarColumnas()`. |
+| RF3. Búsqueda en tiempo real por código o artista | `FilteredList` + `OrdenAudioRepository.coincide()`, sin botón. |
+| RF4. Edición precargada con código bloqueado | `abrirFormulario(original)`; código y tipo no editables. |
+| RF5. Eliminación con confirmación | `onEliminar()` con `Alert` de confirmación. |
+| RF6. Campos según el tipo | `aplicarTipo()` habilita solo los campos del subtipo. |
+| RF7. CSS propio en todas las vistas | `audionorte.css` aplicada también al formulario y al diálogo. |
+| RF8. Persistencia exclusiva en MySQL | DAO JDBC con `PreparedStatement`; sin almacenamiento en memoria permanente. |
+| R1. Bloqueo de finalizadas | Modelo, Repository y controlador (editar, eliminar y avanzar). |
+| I1. Tema visual AudioNorte | Paleta oscura con acentos cálidos en `audionorte.css`. |
 
 ## Reglas de negocio clave
 

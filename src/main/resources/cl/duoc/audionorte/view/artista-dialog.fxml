@@ -8,46 +8,49 @@
 <?import javafx.scene.layout.VBox?>
 
 <!--
-  AudioNorte · Tarea 13
-  Diálogo de alta de artista. También consume la hoja CSS del tema (RF7).
-  Los botones Aceptar/Cancelar se agregan desde FormularioController para
-  mantener el diálogo reutilizable.
+  AudioNorte · Diálogo de alta de artista.
+  Es un layout sin controlador propio: MainController agrega los botones,
+  valida los campos y construye el Artista.
 -->
 <DialogPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.audionorte.controller.ArtistaDialogController"
             stylesheets="@../css/audionorte.css"
             styleClass="dialogo-audionorte"
             prefWidth="540.0">
 
     <content>
         <VBox spacing="12.0" styleClass="dialogo-contenido">
-            <Label text="Registra un artista ficticio. El código se sugiere automáticamente y el correo debe tener un formato válido."
-                   styleClass="ayuda" wrapText="true" />
+            <children>
+                <Label text="Registra un artista. El código se sugiere automáticamente y el correo debe tener un formato válido."
+                       styleClass="ayuda" wrapText="true"/>
 
-            <GridPane hgap="12.0" vgap="10.0">
-                <columnConstraints>
-                    <ColumnConstraints minWidth="90.0" prefWidth="100.0" />
-                    <ColumnConstraints minWidth="280.0" prefWidth="360.0" hgrow="ALWAYS" />
-                </columnConstraints>
+                <GridPane hgap="12.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="90.0" prefWidth="100.0"/>
+                        <ColumnConstraints minWidth="280.0" prefWidth="360.0" hgrow="ALWAYS"/>
+                    </columnConstraints>
 
-                <Label text="Código" styleClass="etiqueta-campo"
-                       GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                <TextField fx:id="txtCodigo" promptText="ENT-0000"
-                           GridPane.columnIndex="1" GridPane.rowIndex="0" maxWidth="Infinity" />
+                    <Label text="Código" styleClass="etiqueta-campo"
+                           GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtCodigo" promptText="ENT-0000"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"
+                               maxWidth="Infinity"/>
 
-                <Label text="Nombre" styleClass="etiqueta-campo"
-                       GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                <TextField fx:id="txtNombre" promptText="Ej.: Trío Pacífico"
-                           GridPane.columnIndex="1" GridPane.rowIndex="1" maxWidth="Infinity" />
+                    <Label text="Nombre" styleClass="etiqueta-campo"
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtNombre" promptText="Ej.: Trío Pacífico"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"
+                               maxWidth="Infinity"/>
 
-                <Label text="Correo" styleClass="etiqueta-campo"
-                       GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                <TextField fx:id="txtCorreo" promptText="Ej.: contacto@triopacifico.cl"
-                           GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="Infinity" />
-            </GridPane>
+                    <Label text="Correo" styleClass="etiqueta-campo"
+                           GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtCorreo" promptText="Ej.: contacto@triopacifico.cl"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"
+                               maxWidth="Infinity"/>
+                </GridPane>
 
-            <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true" />
+                <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true"/>
+            </children>
         </VBox>
     </content>
 </DialogPane>

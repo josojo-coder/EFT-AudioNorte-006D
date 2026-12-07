@@ -8,9 +8,6 @@ import javafx.stage.Stage;
 
 import java.net.URL;
 
-/**
- * Aplicacion de demostracion (Tarea 11 integrada en EFT-AudioNorte-006D).
- */
 public class App extends Application {
 
     public static final String VISTA_PRINCIPAL = "/cl/duoc/audionorte/view/main-view.fxml";

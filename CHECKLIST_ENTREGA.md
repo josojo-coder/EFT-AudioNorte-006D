@@ -63,6 +63,10 @@ haya sido ejecutado o comprobado.
 - [x] `.gitignore` excluye `target/`, `.idea/`, compilados y archivos locales.
 - [x] ZIP `AudioNorte_EFT_006D.zip` incluye `.git/`, `pom.xml`, `src/`, `sql/`, MER y evidencias.
 - [x] ZIP sin `target/` ni `.idea/`.
+- [x] ZIP regenerado después del merge e inspeccionado: incluye `.git/`, sin `target/` ni `.idea/`.
+- [x] `.git` del ZIP contiene las ramas `main` y `feature/eft-caso04`.
+- [x] ZIP extraído en carpeta temporal, compilado y probado: `BUILD SUCCESS`,
+      17 pruebas, 2 omitidas.
 - [ ] Push de `main` y de la rama a GitHub.
 - [ ] Repositorio público verificado y docente invitado como colaborador.
 - [ ] ZIP subido a AVA antes del miércoles 9 de diciembre a las 12:00.

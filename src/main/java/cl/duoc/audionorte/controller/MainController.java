@@ -133,6 +133,12 @@ public class MainController {
         cargarSolicitudes();
         actualizarResumen();
         actualizarBotones(null);
+
+        // Enlace explícito de los botones principales. El FXML ya declara
+        // onAction, pero así el controlador garantiza la conexión aunque la
+        // vista se cargue sin esos atributos.
+        btnNueva.setOnAction(evento -> onNueva());
+        btnRefrescar.setOnAction(evento -> onRefrescar());
     }
 
     /**
@@ -432,6 +438,7 @@ public class MainController {
             ButtonType cancelar = new ButtonType(
                     "Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
             panel.getButtonTypes().addAll(aceptar, cancelar);
+            aplicarHoja(panel);
 
             AtomicReference<Artista> construido = new AtomicReference<>();
             Node botonAceptar = panel.lookupButton(aceptar);
@@ -553,10 +560,24 @@ public class MainController {
     }
 
     private void aplicarHoja(Alert alerta) {
+        aplicarHoja(alerta.getDialogPane());
+    }
+
+    /**
+     * Aplica la hoja de estilos a un {@link DialogPane}. Se usa tanto en los
+     * {@code Alert} como en el diálogo de artista, que no comparte la escena
+     * de la vista principal y por lo tanto no hereda el CSS automáticamente.
+     */
+    private void aplicarHoja(DialogPane panel) {
         URL css = getClass().getResource(App.HOJA_ESTILOS);
         if (css != null) {
-            alerta.getDialogPane().getStylesheets().add(css.toExternalForm());
-            alerta.getDialogPane().getStyleClass().add("dialogo-audionorte");
+            String hoja = css.toExternalForm();
+            if (!panel.getStylesheets().contains(hoja)) {
+                panel.getStylesheets().add(hoja);
+            }
+            if (!panel.getStyleClass().contains("dialogo-audionorte")) {
+                panel.getStyleClass().add("dialogo-audionorte");
+            }
         }
     }
 

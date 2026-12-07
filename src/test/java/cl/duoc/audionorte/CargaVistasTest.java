@@ -2,6 +2,7 @@ package cl.duoc.audionorte;
 
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import org.junit.jupiter.api.Test;
 
 import java.net.URL;
@@ -35,6 +36,10 @@ class CargaVistasTest {
                         "tablaSolicitudes", "colCodigo", "colTipo", "colEntidad",
                         "colEstado", "colValor", "txtBuscar", "lblResumen", "lblMensaje",
                         "btnNueva", "btnEditar", "btnEliminar", "btnAvanzar", "btnRefrescar"));
+                assertNotNull(((Button) principal.get("btnNueva")).getOnAction(),
+                        "btnNueva no tiene accion enlazada");
+                assertNotNull(((Button) principal.get("btnRefrescar")).getOnAction(),
+                        "btnRefrescar no tiene accion enlazada");
 
                 Map<String, Object> formulario = cargar(App.VISTA_FORMULARIO);
                 comprobar(formulario, List.of(

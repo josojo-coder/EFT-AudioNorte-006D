@@ -30,10 +30,10 @@ docs/MER.md                     Modelo entidad-relación y normalización
 sql/                            Script de creación, datos ficticios y verificación
 src/main/java/cl/duoc/audionorte/
   App.java / Launcher.java      Arranque JavaFX
-  controller/                   MainController (único controlador: principal, formulario y artista)
+  controller/                   MainController, FormularioController y ArtistaDialogController
   model/                        Artista, OrdenAudio, Grabacion, Mezcla, Resumible
   dao/                          Contrato DAO e implementación MySQL
-  repository/                   Interfaz OrdenAudioRepository + implementación
+  repository/                   Interfaz OrdenAudioRepository, implementación y fábrica
   database/                     Conexión JDBC centralizada
   exception/                    Excepciones de negocio
 src/main/resources/cl/duoc/audionorte/
@@ -44,10 +44,14 @@ src/test/java/                  Pruebas JUnit 5 del modelo y del repositorio
 docs/                           MER y checklist P1 (las capturas viven en el repositorio)
 ```
 
-Toda la lógica de interfaz vive en `MainController`. La vista principal,
-el formulario y el diálogo de artista se cargan desde sus FXML; los dos
-últimos no declaran `fx:controller`, y `MainController` obtiene sus controles
-desde el namespace de `FXMLLoader` y registra las acciones por código.
+Cada vista declara su controlador en el FXML y usa inyección `@FXML`.
+`MainController` gobierna la vista principal y abre las ventanas secundarias;
+`FormularioController` atiende el alta/edición de solicitudes y
+`ArtistaDialogController` el alta de artistas. Los datos se transfieren entre
+controladores con métodos explícitos (`setContexto`, `setCodigoSugerido`,
+`getArtista`, `isGuardado`), sin variables globales. El controlador solo conoce
+el contrato `OrdenAudioRepository`; `OrdenAudioRepositoryFactory` es el único
+punto que instancia el DAO MySQL.
 
 ## Base de datos
 
@@ -86,9 +90,9 @@ El esquema usa el patrón de **tabla principal + catálogo de tipos**:
 ### Participante 2 (interfaz, controladores y entrega)
 
 - [x] T11. Vista principal FXML con `TableView`, columnas, botones y búsqueda.
-- [x] T12. Formulario secundario para registrar solicitudes y artistas (layout cableado por `MainController`).
+- [x] T12. Formulario secundario para registrar solicitudes y artistas (`FormularioController` + `ArtistaDialogController`).
 - [x] T13. Hoja de estilos única aplicada a la vista principal, el formulario y el diálogo.
-- [x] T14. `MainController` único con `initialize()`, `ObservableList` desde el repositorio y columnas configuradas.
+- [x] T14. `MainController` con `initialize()`, `ObservableList` desde el repositorio y columnas configuradas.
 - [x] T15. Registro de solicitudes con validaciones del modelo y persistencia MySQL.
 - [x] T16. Edición de solicitudes con código y tipo bloqueados.
 - [x] T17. Eliminación con confirmación y respeto de la regla R1.
@@ -107,7 +111,7 @@ Las pruebas están escritas con **JUnit 5** y se ejecutan con Maven Surefire.
 | Prueba | Cobertura | Requiere MySQL |
 |---|---|---|
 | `PruebasModeloTest` | Cálculos C2, validaciones C5–C7, estados C6, regla R1, búsqueda RF3 y CRUD del Repository. | No (DAO en memoria) |
-| `CargaVistasTest` | Las tres vistas FXML cargan y todos los `fx:id` existen en el namespace. | No |
+| `CargaVistasTest` | Las tres vistas FXML cargan, declaran su controlador, todos los `fx:id` existen y se comprueba la transferencia de datos/validación de los controladores secundarios. | No |
 | `ConexionMySqlTest` | Conexión JDBC real, lectura de datos ficticios y CRUD completo con limpieza. | Sí (gated) |
 
 ```powershell
@@ -139,7 +143,7 @@ Resultado esperado: `Tests run: 17, Failures: 0, Errors: 0, Skipped: 0` y
 | C6. Estados y avance secuencial | `OrdenAudio.PENDIENTE/EN_PROCESO/FINALIZADA`. |
 | C7. Validaciones y excepciones específicas | Constructores, `Setters` y `ValidacionException`; errores mostrados en la UI. |
 | C8. Datos ficticios, sin servicios externos | Script SQL y artistas de ejemplo. |
-| RF1. Registro en vista secundaria | Formulario FXML + `MainController.FormularioVista`; artista existente o nuevo. |
+| RF1. Registro en vista secundaria | `formulario-view.fxml` + `FormularioController`; artista existente o nuevo mediante `ArtistaDialogController`. |
 | RF2. `TableView` con cinco columnas | `main-view.fxml` + `configurarColumnas()`. |
 | RF3. Búsqueda en tiempo real por código o artista | `filtrar()` llama a `repositorio.buscar(texto)` y `FilteredList` decide las filas visibles; al limpiar se recuperan todas. |
 | RF4. Edición precargada con código bloqueado | `abrirFormulario(original)`; código y tipo no editables. |

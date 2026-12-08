@@ -5,7 +5,7 @@ import cl.duoc.audionorte.model.Artista;
 import cl.duoc.audionorte.model.Grabacion;
 import cl.duoc.audionorte.model.OrdenAudio;
 import cl.duoc.audionorte.repository.OrdenAudioRepository;
-import cl.duoc.audionorte.repository.OrdenAudioRepositoryImpl;
+import cl.duoc.audionorte.repository.OrdenAudioRepositoryFactory;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
@@ -33,7 +33,7 @@ class ConexionMySqlTest {
             assertTrue(conexion.isValid(5), "La conexión MySQL no es válida.");
         }
 
-        OrdenAudioRepository repositorio = new OrdenAudioRepositoryImpl();
+        OrdenAudioRepository repositorio = OrdenAudioRepositoryFactory.crear();
         List<OrdenAudio> ordenes = repositorio.listar();
         List<Artista> artistas = repositorio.listarArtistas();
 
@@ -47,7 +47,7 @@ class ConexionMySqlTest {
 
     @Test
     void ejecutaCrudCompletoContraLaBase() throws Exception {
-        OrdenAudioRepository repositorio = new OrdenAudioRepositoryImpl();
+        OrdenAudioRepository repositorio = OrdenAudioRepositoryFactory.crear();
         Artista nuevo = new Artista(0, "ENT-9001", "Prueba Integración",
                 "prueba.integracion@correo-ficticio.cl");
         Grabacion orden = new Grabacion(0, "AUD-9001", "CRUD de integración", 1,

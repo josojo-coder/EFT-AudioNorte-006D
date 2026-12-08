@@ -50,8 +50,10 @@ Este documento resume cómo el proyecto cumple el caso y qué se verificó de fo
 | Script SQL en MariaDB 10.11 | 3 artistas y 5 solicitudes creadas |
 | Consultas de verificación | Valores $3.000, $12.000, $200, $4.000 y $2.500 correctos |
 | Conexión JDBC real | `ConexionMySqlTest`: lectura y CRUD completo con limpieza |
-| Carga de vistas FXML | `CargaVistasTest`: 3 vistas y todos los `fx:id` presentes |
-| Controladores | Solo `MainController`; formulario y diálogo son layouts cableados por namespace |
+| Carga de vistas FXML | `CargaVistasTest`: 3 vistas, `fx:controller` declarado, `fx:id` presentes, transferencia de datos y validación de controladores secundarios. |
+| Controladores | `MainController`, `FormularioController` y `ArtistaDialogController`; las tres vistas declaran `fx:controller` y usan `@FXML`. |
+| Separación de capas | El controlador solo depende de `OrdenAudioRepository`; `OrdenAudioRepositoryFactory` instancia el DAO MySQL. |
+| Conexión JDBC | `DatabaseConnection` centraliza parámetros, `getConnection()`, `probarConexion()` y `cerrar(Connection)`. |
 
 ## 6. Entrega
 
@@ -59,7 +61,8 @@ El proyecto se entrega con `pom.xml`, `src/`, `sql/`, `docs/MER.md`, `README.md`
 y este documento. Para ejecutar la integración real se debe aplicar el script SQL,
 configurar `bd.properties` y definir `AUDIONORTE_MYSQL=true` antes de `mvn test`.
 
-> Estado Git: los cambios de esta integración están confirmados localmente en la
-> rama `feature/eft-caso04`, integrada a `main` con un merge. El repositorio local
-> queda por delante de `origin/main`; la publicación (push) no se ha ejecutado y
-> no se declara hasta verificarla.
+> Estado Git: los cambios están confirmados en `main` y publicados en el
+> repositorio público `https://github.com/josojo-coder/EFT-AudioNorte-006D`.
+> Las ramas `tarea-11` a `tarea-20` y `feature/eft-caso04` conservan su historial
+> y también están publicadas. El ZIP de entrega incluye la carpeta `.git/` para
+> preservar todas las ramas y commits.

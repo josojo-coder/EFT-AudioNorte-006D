@@ -12,8 +12,14 @@ el flujo completo de gestión de solicitudes:
 - Formulario secundario para registrar y editar solicitudes.
 - Diálogo de alta de artista.
 - Eliminación con confirmación y avance secuencial de estado.
-- **Un único `MainController`**: no existen controladores separados para el
-  formulario ni para el diálogo.
+- **Controladores FXML separados**: `MainController` para la vista principal,
+  `FormularioController` para el alta/edición y `ArtistaDialogController` para
+  el alta de artistas, con transferencia explícita de datos entre ellos.
+
+> **Actualización EFT:** la entrega original de la Tarea 14 concentraba el
+> formulario y el diálogo en `MainController`. La versión final declara
+> `fx:controller` en las tres vistas y usa inyección `@FXML`, manteniendo el
+> mismo flujo y los mismos nombres de campos.
 
 ## Dependencias utilizadas
 
@@ -28,13 +34,15 @@ el flujo completo de gestión de solicitudes:
 
 | Archivo | Cambio |
 |---|---|
-| `src/main/java/cl/duoc/audionorte/controller/MainController.java` | Único controlador: `initialize()`, `ObservableList`, columnas, filtro, carga desde el repositorio, CRUD, formulario y diálogo de artista. |
+| `src/main/java/cl/duoc/audionorte/controller/MainController.java` | Controlador principal: `initialize()`, `ObservableList`, columnas, filtro, carga desde el repositorio, CRUD y navegación modal. |
+| `src/main/java/cl/duoc/audionorte/controller/FormularioController.java` | Controlador del formulario: campos `@FXML`, vista previa, validación, alta/edición y diálogo de artista. |
+| `src/main/java/cl/duoc/audionorte/controller/ArtistaDialogController.java` | Controlador del diálogo de artista: campos `@FXML`, validación y construcción del `Artista`. |
 | `src/main/java/cl/duoc/audionorte/repository/OrdenAudioRepository.java` | Interfaz del repositorio con la regla de búsqueda compartida. |
 | `src/main/java/cl/duoc/audionorte/repository/OrdenAudioRepositoryImpl.java` | Implementación de las reglas de negocio y de la regla R1. |
 | `src/main/java/cl/duoc/audionorte/exception/ValidacionException.java` | Ahora extiende `IllegalArgumentException`, igual que las validaciones de las bases. |
 | `src/main/resources/cl/duoc/audionorte/view/main-view.fxml` | Vista principal de la Tarea 14 con `fx:controller="...MainController"`. |
-| `src/main/resources/cl/duoc/audionorte/view/formulario-view.fxml` | Layout de alta y edición sin `fx:controller`; sus nodos se obtienen desde el namespace de `FXMLLoader`. |
-| `src/main/resources/cl/duoc/audionorte/view/artista-dialog.fxml` | Layout del diálogo de artista sin `fx:controller`; `MainController` agrega los botones y valida. |
+| `src/main/resources/cl/duoc/audionorte/view/formulario-view.fxml` | Vista de alta y edición con `fx:controller="...FormularioController"` e inyección `@FXML`. |
+| `src/main/resources/cl/duoc/audionorte/view/artista-dialog.fxml` | Diálogo de artista con `fx:controller="...ArtistaDialogController"`; el controlador agrega los botones y valida. |
 | `src/main/resources/cl/duoc/audionorte/css/audionorte.css` | Tema visual de la tabla, estados, formulario, diálogo y botones. |
 | `src/main/java/cl/duoc/audionorte/App.java` | Carga la vista principal, el formulario y aplica la hoja de estilos. |
 | `src/main/java/module-info.java` | Exporta y abre `cl.duoc.audionorte.controller` a `javafx.fxml`. |
@@ -72,24 +80,25 @@ tablaSolicitudes.setItems(solicitudesFiltradas);
 El filtro reutiliza `OrdenAudioRepository.coincide(...)`, por lo que la vista y
 el repositorio aplican exactamente la misma regla de búsqueda.
 
-### Un único controlador
+### Controladores FXML separados
 
-`MainController` es el único controlador del proyecto. El formulario y el
-diálogo de artista son layouts FXML sin `fx:controller`; se cargan con
-`FXMLLoader` y sus controles se recuperan desde el namespace:
+`MainController` gobierna la vista principal y abre las ventanas secundarias. El
+formulario y el diálogo declaran su controlador en el FXML y reciben sus datos
+por métodos explícitos:
 
 ```java
 FXMLLoader loader = new FXMLLoader(getClass().getResource(App.VISTA_FORMULARIO));
 Parent root = loader.load();
-FormularioVista vista = new FormularioVista(loader.getNamespace());
+FormularioController controlador = loader.getController();
+controlador.setContexto(original, siguienteCodigo(), repositorio);
 ```
 
-`FormularioVista` es una clase interna de `MainController`; no es un
-controlador FXML. Guarda las referencias a los nodos y concentra las
-operaciones del formulario (tipo, artista, vista previa, guardado). El diálogo
-de artista sigue el mismo patrón: `MainController` busca `txtCodigo`,
-`txtNombre`, `txtCorreo` y `lblError`, agrega los botones y construye el
-`Artista` con las validaciones del modelo.
+`FormularioController` guarda las referencias inyectadas con `@FXML` y concentra
+las operaciones del formulario (tipo, artista, vista previa, validación y
+guardado). Al cerrarse, `MainController` consulta `isGuardado()` para recargar la
+tabla. El diálogo sigue el mismo patrón: `ArtistaDialogController` recibe el
+código sugerido con `setCodigoSugerido(...)`, valida y expone el `Artista` con
+`getArtista()`. Los datos viajan entre controladores, no por variables globales.
 
 ### Columnas configuradas
 
@@ -153,14 +162,14 @@ abre igualmente, muestra la tabla vacía y explica el error en la barra inferior
 |---|---|
 | `mvn clean test` (sin MySQL) | `BUILD SUCCESS` · `Tests run: 17, Failures: 0, Errors: 0, Skipped: 2` |
 | `mvn clean test` con `AUDIONORTE_MYSQL=true` | `BUILD SUCCESS` · `Tests run: 17, Failures: 0, Errors: 0` |
-| `mvn clean compile` | `BUILD SUCCESS` · 17 archivos Java |
+| `mvn clean compile` | `BUILD SUCCESS` · 20 archivos Java de producción |
 | Script `01_crear_bd_y_datos.sql` en MariaDB 10.11 | Ejecutado; 3 artistas y 5 solicitudes creadas |
 | Consultas de `02_consultas_verificacion.sql` | Valores $3.000, $12.000, $200, $4.000 y $2.500 correctos |
 | Conexión JDBC y CRUD reales | Verificados por `ConexionMySqlTest` (alta, edición, borrado y limpieza) |
-| Controladores en el proyecto | Solo `MainController` |
+| Controladores en el proyecto | `MainController`, `FormularioController` y `ArtistaDialogController` |
 | `module-info.java` en la raíz de `src/main/java` | Correcto; requiere `mysql.connector.j` para resolver el driver JDBC |
-| FXML bien formado y `fx:id` presentes en el namespace | Correcto (las 3 vistas) |
-| Carga de las tres vistas FXML con JavaFX | Correcta (`CargaVistasTest`) |
+| FXML bien formado, `fx:controller` declarado y `fx:id` presentes en el namespace | Correcto (las 3 vistas) |
+| Carga de las tres vistas FXML con JavaFX | Correcta (`CargaVistasTest`) y transferencia de datos/validación de los controladores secundarios comprobada |
 | Clases CSS usadas en las vistas | Presentes en `audionorte.css` |
 
 ## Alcance

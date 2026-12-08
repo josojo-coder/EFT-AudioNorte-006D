@@ -35,8 +35,27 @@ public final class DatabaseConnection {
     }
 
     public static boolean probarConexion() throws SQLException {
-        try (Connection conexion = getConnection()) {
+        Connection conexion = null;
+        try {
+            conexion = getConnection();
             return conexion.isValid(3);
+        } finally {
+            cerrar(conexion);
+        }
+    }
+
+    /**
+     * Cierra una conexión JDBC centralizando la liberación del recurso.
+     * Acepta {@code null} para simplificar los bloques {@code finally}.
+     */
+    public static void cerrar(Connection conexion) {
+        if (conexion == null) {
+            return;
+        }
+        try {
+            conexion.close();
+        } catch (SQLException e) {
+            System.err.println("[AudioNorte] No se pudo cerrar la conexión: " + e.getMessage());
         }
     }
 

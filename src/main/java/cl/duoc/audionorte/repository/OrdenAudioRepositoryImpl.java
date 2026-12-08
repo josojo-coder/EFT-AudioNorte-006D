@@ -1,7 +1,6 @@
 package cl.duoc.audionorte.repository;
 
 import cl.duoc.audionorte.dao.OrdenAudioDAO;
-import cl.duoc.audionorte.dao.OrdenAudioMySqlDAO;
 import cl.duoc.audionorte.exception.ValidacionException;
 import cl.duoc.audionorte.model.Artista;
 import cl.duoc.audionorte.model.OrdenAudio;
@@ -20,10 +19,6 @@ import java.util.Optional;
 public class OrdenAudioRepositoryImpl implements OrdenAudioRepository {
 
     private final OrdenAudioDAO dao;
-
-    public OrdenAudioRepositoryImpl() {
-        this(new OrdenAudioMySqlDAO());
-    }
 
     public OrdenAudioRepositoryImpl(OrdenAudioDAO dao) {
         this.dao = Objects.requireNonNull(dao, "El DAO es obligatorio.");

@@ -31,7 +31,7 @@ por tipo o estado.
 | Aspecto | Implementación |
 |---|---|
 | Entrada | `onNueva()` abre el formulario con `abrirFormulario(null)` |
-| Validación | `FormularioVista.construirSolicitud()` valida tipo, código, descripción, sesiones, artista y campos propios antes de llamar al Repository |
+| Validación | `FormularioController.construirSolicitud()` valida tipo, código, descripción, sesiones, artista y campos propios antes de llamar al Repository |
 | Artista nuevo | El diálogo construye un `Artista` con id 0; `OrdenAudioMySqlDAO.insertar` lo inserta en la misma transacción que la solicitud |
 | Artista existente | Se selecciona desde `cmbArtista`, cargado con `repositorio.listarArtistas()` |
 | Guardado | `repositorio.registrar(solicitud)`; si falla, la ventana permanece abierta |
@@ -48,7 +48,7 @@ artista nuevo; rechazo de código duplicado y de estado inicial distinto de
 | Aspecto | Implementación |
 |---|---|
 | Entrada | `onEditar()` rechaza solicitudes finalizadas antes de abrir el formulario |
-| Precarga | `FormularioVista.setContexto(original, ...)` llena código, descripción, sesiones, tipo, artista y campos propios |
+| Precarga | `FormularioController.setContexto(original, ...)` llena código, descripción, sesiones, tipo, artista y campos propios |
 | Código bloqueado | `txtCodigo.setDisable(true)` y validación de inmutabilidad en el Repository |
 | Tipo bloqueado | `cmbTipo.setDisable(true)` y comparación de clase en `OrdenAudioRepositoryImpl.actualizar` |
 | Guardar | Conserva el id y el estado originales, valida y llama a `repositorio.actualizar(...)` |
@@ -81,14 +81,16 @@ de estados no reconocidos.
 |---|---|
 | Navegación | `abrirFormulario(...)` crea un `Stage` modal con `initOwner(...)` y `showAndWait()` |
 | Estilo | `App.aplicarEstilo(escena)` aplica la misma hoja CSS a la ventana secundaria |
-| Transferencia | El formulario recibe la solicitud original y el código sugerido; devuelve el resultado mediante el indicador `guardado` |
-| Diálogo de artista | `abrirDialogoArtista(...)` carga el FXML, obtiene sus nodos por namespace y devuelve el `Artista` construido |
+| Transferencia | `FormularioController` recibe la solicitud original, el código sugerido y el Repository; devuelve el resultado mediante `isGuardado()` |
+| Diálogo de artista | `ArtistaDialogController` declara sus campos `@FXML`, recibe el código sugerido y expone el `Artista` construido con `getArtista()` |
 | Error de apertura | `catch (IOException)` informa que no se pudo abrir el formulario |
 | Error de negocio | `ValidacionException` y `PersistenciaException` se muestran como `Alert.ERROR` o en la barra del formulario |
 | Sin éxito falso | La recarga y el mensaje de éxito ocurren solo después de confirmar la persistencia |
 
-**Prueba automatizada:** `CargaVistasTest` carga las tres vistas y comprueba que
-todos los `fx:id` usados por `MainController` existen en el namespace.
+**Prueba automatizada:** `CargaVistasTest` carga las tres vistas, comprueba que
+declaran `fx:controller`, que el controlador corresponde a la vista, que todos
+los `fx:id` existen y que los controladores secundarios reciben el contexto
+(código sugerido, artistas, solicitud en edición) y rechazan datos inválidos.
 
 ## Verificación ejecutada
 

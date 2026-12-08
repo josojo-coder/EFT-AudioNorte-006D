@@ -9,11 +9,12 @@
 
 <!--
   AudioNorte · Diálogo de alta de artista.
-  Es un layout sin controlador propio: MainController agrega los botones,
-  valida los campos y construye el Artista.
+  Sus componentes se inyectan en ArtistaDialogController mediante @FXML;
+  el controlador valida los campos y construye el Artista.
 -->
 <DialogPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.audionorte.controller.ArtistaDialogController"
             stylesheets="@../css/audionorte.css"
             styleClass="dialogo-audionorte"
             prefWidth="540.0">

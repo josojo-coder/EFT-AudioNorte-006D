@@ -17,11 +17,12 @@
 <!--
   AudioNorte · Formulario de solicitudes.
   Se usa para registrar una solicitud nueva o editar una existente.
-  Es un layout sin controlador propio: MainController lo carga y cablea
-  sus controles por fx:id. Comparte la hoja de estilos de la vista principal.
+  Sus componentes se inyectan en FormularioController mediante @FXML.
+  Comparte la hoja de estilos de la vista principal.
 -->
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.audionorte.controller.FormularioController"
             stylesheets="@../css/audionorte.css"
             styleClass="raiz"
             prefWidth="980.0"

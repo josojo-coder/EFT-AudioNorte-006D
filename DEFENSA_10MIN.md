@@ -7,7 +7,7 @@ Adaptar las respuestas a las palabras de cada integrante.
 
 - Caso 04 AudioNorte, variantes R1 e I1.
 - Aplicación JavaFX para registrar solicitudes de `Grabacion` y `Mezcla`, calcular su valor y persistirlas en MySQL.
-- Arquitectura: modelo → Repository → DAO → MySQL; vistas FXML y un único `MainController`.
+- Arquitectura: modelo → Repository → DAO → MySQL; vistas FXML con controladores separados (`MainController`, `FormularioController`, `ArtistaDialogController`).
 
 ## 1. EA1 · Modelo y POO (2 min 30 s)
 
@@ -32,14 +32,15 @@ Adaptar las respuestas a las palabras de cada integrante.
 1. **Responsabilidades:**
    - Modelo: reglas y cálculos.
    - Vista FXML: estructura y `fx:id`.
-   - `MainController`: eventos, navegación, estado de la tabla y mensajes.
+   - `MainController`: eventos, navegación, estado de la tabla y mensajes de la vista principal.
+   - `FormularioController` y `ArtistaDialogController`: eventos, validación y datos de las vistas secundarias.
    - Repository/DAO: negocio de persistencia y acceso a datos.
 
 2. **`initialize()`:**
    Configura columnas, crea la `FilteredList`, carga la `ObservableList` desde el Repository, actualiza el resumen y deshabilita botones sin selección.
 
 3. **Eventos y navegación:**
-   Los `onAction` del FXML llaman a métodos del controlador. “Nueva” y “Editar” abren un `Stage` modal; al volver, si `guardado` es verdadero, se recarga la tabla. El formulario y el diálogo son layouts sin `fx:controller`, cableados desde `MainController` por namespace.
+   Los `onAction` del FXML llaman a métodos del controlador. “Nueva” y “Editar” abren un `Stage` modal; al volver, si `guardado` es verdadero, se recarga la tabla. El formulario y el diálogo declaran su `fx:controller`; `MainController` les transfiere el contexto y consulta el resultado (`isGuardado()`, `getArtista()`).
 
 4. **Búsqueda RF3:**
    Listener sobre `txtBuscar`; se llama a `repositorio.buscar(texto)`, que aplica la sobrecarga del Repository. Al limpiar, el predicado deja pasar todo y se recuperan los registros.
@@ -50,7 +51,7 @@ Adaptar las respuestas a las palabras de cada integrante.
 ## 3. EA3 · Persistencia y recorrido (3 min)
 
 1. **Recorrido de un clic:**
-   Botón Guardar → `FormularioVista.onGuardar()` → `construirSolicitud()` valida → `repositorio.registrar(...)` → `OrdenAudioMySqlDAO.insertar(...)` → `PreparedStatement` → MySQL → `commit` → se marca `guardado` → se cierra la ventana → la vista principal recarga la tabla.
+   Botón Guardar → `FormularioController.onGuardar()` → `construirSolicitud()` valida → `repositorio.registrar(...)` → `OrdenAudioMySqlDAO.insertar(...)` → `PreparedStatement` → MySQL → `commit` → se marca `guardado` → se cierra la ventana → la vista principal recarga la tabla.
 
 2. **Transacción del artista nuevo:**
    Si el artista tiene id 0, el DAO lo inserta y obtiene la clave generada; luego inserta la solicitud. Si algo falla, `rollback` deja la base consistente.
@@ -81,4 +82,4 @@ Adaptar las respuestas a las palabras de cada integrante.
 | ¿Cómo se evita un código duplicado? | Validación en el Repository con `existeCodigo` y restricción `UNIQUE` en la base. |
 | ¿Cómo se impide editar una finalizada? | Botones deshabilitados, rechazo en el controlador y validación final en el Repository. |
 | ¿Dónde está la sobrecarga? | `buscar(String)` y `buscar(Artista)` en `OrdenAudioRepository`; también `coincide(...)` con dos firmas. |
-| ¿Qué se transfiere entre ventanas? | La solicitud original y el código sugerido al formulario; el formulario devuelve el indicador `guardado`. |
+| ¿Qué se transfiere entre ventanas? | La solicitud original, el código sugerido y el Repository al formulario; el formulario devuelve `guardado` y el diálogo devuelve el `Artista`. |

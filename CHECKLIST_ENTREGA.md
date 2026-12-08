@@ -1,6 +1,6 @@
 # Checklist de entrega · Caso 04 AudioNorte (R1 / I1)
 
-Estado verificado al 7 de diciembre de 2026. No se marca como hecho nada que no
+Estado verificado al 8 de diciembre de 2026. No se marca como hecho nada que no
 haya sido ejecutado o comprobado.
 
 ## Modelo y requisitos
@@ -23,6 +23,9 @@ haya sido ejecutado o comprobado.
 - [x] RF8. Persistencia exclusiva en MySQL/MariaDB con JDBC y `PreparedStatement`.
 - [x] R1. Finalizada no se edita, no se elimina y no avanza.
 - [x] I1. Tema visual AudioNorte aplicado a las tres vistas.
+- [x] MVC: `MainController`, `FormularioController` y `ArtistaDialogController` con `fx:controller` e inyección `@FXML`.
+- [x] El controlador depende solo de `OrdenAudioRepository`; `OrdenAudioRepositoryFactory` instancia el DAO MySQL.
+- [x] `DatabaseConnection` centraliza parámetros, conexión, prueba y cierre de `Connection`.
 
 ## Casos de prueba obligatorios
 
@@ -53,6 +56,7 @@ haya sido ejecutado o comprobado.
 
 - [x] `mvn clean test` sin MySQL: `BUILD SUCCESS`, 17 pruebas, 2 omitidas.
 - [x] `mvn clean test` con `AUDIONORTE_MYSQL=true`: `BUILD SUCCESS`, 17 pruebas, 0 fallos.
+- [x] Carga de vistas, controladores FXML y transferencia de datos/validación cubiertas por `CargaVistasTest`.
 - [x] ZIP extraído y compilado: `BUILD SUCCESS`.
 
 ## Git y entrega
@@ -67,8 +71,11 @@ haya sido ejecutado o comprobado.
 - [x] `.git` del ZIP contiene las ramas `main` y `feature/eft-caso04`.
 - [x] ZIP extraído en carpeta temporal, compilado y probado: `BUILD SUCCESS`,
       17 pruebas, 2 omitidas.
-- [ ] Push de `main` y de la rama a GitHub.
-- [ ] Repositorio público verificado y docente invitado como colaborador.
+- [x] Push de `main` y de las ramas `feature/eft-caso04` y `tarea-11` a `tarea-20` a GitHub.
+- [x] Repositorio público verificado: `https://github.com/josojo-coder/EFT-AudioNorte-006D`.
+- [x] Commit y push de la revisión EFT (controladores FXML, cierre de conexión y fábrica del Repository).
+- [x] ZIP regenerado después de ese commit e inspeccionado de nuevo.
+- [ ] Docente invitado como colaborador (si la entrega lo exige).
 - [ ] ZIP subido a AVA antes del miércoles 9 de diciembre a las 12:00.
 - [ ] Defensa ensayada y cronometrada en ≤10 minutos.
 

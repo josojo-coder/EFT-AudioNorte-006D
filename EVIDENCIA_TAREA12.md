@@ -5,11 +5,10 @@
 **Dependencia:** #2 (modelo del negocio).
 
 > **Documento histórico de la Tarea 12.** Las secciones siguientes describen el
-> estado original de esa entrega y pueden mencionar clases o comportamientos que
-> ya cambiaron. En la versión EFT toda la lógica de interfaz se consolidó en un
-> único `MainController`; `FormularioController` ya no existe. El archivo
-> `formulario-view.fxml` se conserva como layout sin `fx:controller` y sus
-> controles se cablean desde `MainController`. Para el estado final del caso 04
+> estado original de esa entrega. En la versión EFT se mantiene la separación de
+> controladores: `FormularioController` y `ArtistaDialogController` existen, y
+> tanto `formulario-view.fxml` como `artista-dialog.fxml` declaran su
+> `fx:controller` con inyección `@FXML`. Para el estado final del caso 04
 > revisar `README.md` y `EVIDENCIA_EFT.md`.
 
 ---

@@ -11,6 +11,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Statement;
 import java.sql.Types;
 import java.util.ArrayList;
@@ -105,6 +106,10 @@ public class OrdenAudioMySqlDAO implements OrdenAudioDAO {
                 }
                 orden.setId(insertarOrden(conexion, orden));
                 conexion.commit();
+            } catch (SQLIntegrityConstraintViolationException e) {
+                rollback(conexion);
+                throw new PersistenciaException(
+                        "Ya existe un registro con el mismo código o correo en la base de datos.", e);
             } catch (SQLException e) {
                 rollback(conexion);
                 throw new PersistenciaException(

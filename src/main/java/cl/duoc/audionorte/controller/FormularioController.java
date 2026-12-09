@@ -259,6 +259,7 @@ public class FormularioController {
             DialogPane panel = loader.load();
             ArtistaDialogController controlador = loader.getController();
             controlador.setCodigoSugerido(siguienteCodigoArtista());
+            controlador.setArtistasExistentes(artistas);
 
             ButtonType aceptar = new ButtonType(
                     "Registrar artista", ButtonBar.ButtonData.OK_DONE);

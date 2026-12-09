@@ -118,7 +118,7 @@ Las pruebas están escritas con **JUnit 5** y se ejecutan con Maven Surefire.
 mvn clean test
 ```
 
-Resultado esperado sin MySQL: `Tests run: 17, Failures: 0, Errors: 0, Skipped: 2`
+Resultado esperado sin MySQL: `Tests run: 18, Failures: 0, Errors: 0, Skipped: 2`
 (las dos de integración se omiten) y `BUILD SUCCESS`.
 
 Para ejecutar también la integración real, con el script SQL ya aplicado:
@@ -128,7 +128,7 @@ $env:AUDIONORTE_MYSQL="true"
 mvn clean test
 ```
 
-Resultado esperado: `Tests run: 17, Failures: 0, Errors: 0, Skipped: 0` y
+Resultado esperado: `Tests run: 18, Failures: 0, Errors: 0, Skipped: 0` y
 `BUILD SUCCESS`.
 
 ## Cumplimiento del caso 04 (R1 / I1)

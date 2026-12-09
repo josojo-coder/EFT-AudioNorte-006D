@@ -6,6 +6,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
+import java.util.Collection;
+import java.util.List;
+
 /**
  * Controlador del diálogo de alta de artista.
  *
@@ -21,6 +24,7 @@ public class ArtistaDialogController {
     @FXML private TextField txtCorreo;
     @FXML private Label lblError;
 
+    private List<Artista> existentes = List.of();
     private Artista artista;
 
     /**
@@ -28,6 +32,14 @@ public class ArtistaDialogController {
      */
     public void setCodigoSugerido(String codigo) {
         txtCodigo.setText(codigo == null ? "" : codigo);
+    }
+
+    /**
+     * Entrega la lista de artistas ya registrados para rechazar códigos o
+     * correos duplicados antes de intentar guardar en MySQL.
+     */
+    public void setArtistasExistentes(Collection<Artista> artistas) {
+        this.existentes = artistas == null ? List.of() : List.copyOf(artistas);
     }
 
     /**
@@ -47,7 +59,18 @@ public class ArtistaDialogController {
             throw new ValidacionException("El correo del artista es obligatorio.");
         }
 
-        artista = new Artista(0, codigo, nombre, correo);
+        Artista nuevo = new Artista(0, codigo, nombre, correo);
+        for (Artista existente : existentes) {
+            if (existente.getCodigo().equalsIgnoreCase(nuevo.getCodigo())) {
+                throw new ValidacionException(
+                        "Ya existe un artista registrado con el código " + nuevo.getCodigo() + ".");
+            }
+            if (existente.getCorreo().equalsIgnoreCase(nuevo.getCorreo())) {
+                throw new ValidacionException(
+                        "Ya existe un artista registrado con el correo " + nuevo.getCorreo() + ".");
+            }
+        }
+        artista = nuevo;
         return artista;
     }
 

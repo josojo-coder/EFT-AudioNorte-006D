@@ -53,6 +53,7 @@ public abstract class OrdenAudio implements Resumible {
         setCantidadSesiones(cantidadSesiones);
         this.estado = estadoDesde(estado);
         this.artista = artista;
+        artista.agregarOrden(this);
     }
 
     public static boolean codigoValido(String codigo) {
@@ -168,7 +169,11 @@ public abstract class OrdenAudio implements Resumible {
         if (artista == null) {
             throw new ValidacionException("La solicitud debe tener un artista asociado.");
         }
+        if (this.artista != null && this.artista != artista) {
+            this.artista.eliminarOrden(this.codigo);
+        }
         this.artista = artista;
+        artista.agregarOrden(this);
     }
 
     public abstract String getTipo();

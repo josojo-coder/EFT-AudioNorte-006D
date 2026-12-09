@@ -54,8 +54,8 @@ haya sido ejecutado o comprobado.
 
 ## Pruebas
 
-- [x] `mvn clean test` sin MySQL: `BUILD SUCCESS`, 17 pruebas, 2 omitidas.
-- [x] `mvn clean test` con `AUDIONORTE_MYSQL=true`: `BUILD SUCCESS`, 17 pruebas, 0 fallos.
+- [x] `mvn clean test` sin MySQL: `BUILD SUCCESS`, 18 pruebas, 2 omitidas.
+- [x] `mvn clean test` con `AUDIONORTE_MYSQL=true`: `BUILD SUCCESS`, 18 pruebas, 0 fallos.
 - [x] Carga de vistas, controladores FXML y transferencia de datos/validación cubiertas por `CargaVistasTest`.
 - [x] ZIP extraído y compilado: `BUILD SUCCESS`.
 

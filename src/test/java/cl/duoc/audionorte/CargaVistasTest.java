@@ -3,6 +3,7 @@ package cl.duoc.audionorte;
 import cl.duoc.audionorte.controller.ArtistaDialogController;
 import cl.duoc.audionorte.controller.FormularioController;
 import cl.duoc.audionorte.controller.MainController;
+import cl.duoc.audionorte.exception.ValidacionException;
 import cl.duoc.audionorte.model.Artista;
 import cl.duoc.audionorte.model.Grabacion;
 import cl.duoc.audionorte.model.OrdenAudio;
@@ -27,6 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -89,6 +91,10 @@ class CargaVistasTest {
                 assertEquals("Trío Pacífico", construido.getNombre());
                 assertEquals(construido, artistaCtrl.getArtista(),
                         "El artista construido debe quedar disponible para el formulario");
+
+                artistaCtrl.setArtistasExistentes(List.of(construido));
+                assertThrows(ValidacionException.class, artistaCtrl::construirArtista,
+                        "El dialogo debe rechazar codigo o correo de artista duplicado");
 
                 Artista artistaDemo = new Artista(0, "ENT-0001", "Luz Austral",
                         "contacto@luzaustral.cl");

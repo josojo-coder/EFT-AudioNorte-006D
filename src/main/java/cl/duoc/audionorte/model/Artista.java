@@ -2,6 +2,8 @@ package cl.duoc.audionorte.model;
 
 import cl.duoc.audionorte.exception.ValidacionException;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
@@ -17,6 +19,7 @@ public class Artista {
     private final String codigo;
     private String nombre;
     private String correo;
+    private final List<OrdenAudio> ordenes = new ArrayList<>();
 
     public Artista(int id, String codigo, String nombre, String correo) {
         if (id < 0) {
@@ -80,6 +83,35 @@ public class Artista {
                     "El correo del artista no tiene un formato válido: " + limpio);
         }
         this.correo = limpio;
+    }
+
+    public List<OrdenAudio> getOrdenes() {
+        return List.copyOf(ordenes);
+    }
+
+    public void agregarOrden(OrdenAudio orden) {
+        if (orden == null) {
+            throw new ValidacionException("La solicitud asociada no puede ser nula.");
+        }
+        if (!ordenes.contains(orden)) {
+            ordenes.add(orden);
+        }
+    }
+
+    public boolean eliminarOrden(String codigoOrden) {
+        if (codigoOrden == null || codigoOrden.isBlank()) {
+            return false;
+        }
+        String buscado = codigoOrden.trim();
+        return ordenes.removeIf(orden -> orden.getCodigo().equalsIgnoreCase(buscado));
+    }
+
+    public double calcularTotalOrdenes() {
+        double total = 0.0;
+        for (OrdenAudio orden : ordenes) {
+            total += orden.calcularValor();
+        }
+        return total;
     }
 
     @Override

@@ -45,8 +45,8 @@ Este documento resume cómo el proyecto cumple el caso y qué se verificó de fo
 
 | Comprobación | Resultado |
 |---|---|
-| `mvn clean test` sin base de datos | `BUILD SUCCESS` · 17 en total, 2 omitidas |
-| `mvn clean test` con `AUDIONORTE_MYSQL=true` | `BUILD SUCCESS` · 17 ejecutadas, 0 fallos |
+| `mvn clean test` sin base de datos | `BUILD SUCCESS` · 18 en total, 2 omitidas |
+| `mvn clean test` con `AUDIONORTE_MYSQL=true` | `BUILD SUCCESS` · 18 ejecutadas, 0 fallos |
 | Script SQL en MariaDB 10.11 | 3 artistas y 5 solicitudes creadas |
 | Consultas de verificación | Valores $3.000, $12.000, $200, $4.000 y $2.500 correctos |
 | Conexión JDBC real | `ConexionMySqlTest`: lectura y CRUD completo con limpieza |

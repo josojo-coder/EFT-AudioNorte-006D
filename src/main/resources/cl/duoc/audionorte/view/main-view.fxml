@@ -31,7 +31,7 @@
                             </children>
                         </VBox>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Label text="DSY1102 · Tarea 14" styleClass="etiqueta-tarea"/>
+                        <Label text="DSY1102 · EFT Caso 04" styleClass="etiqueta-tarea"/>
                     </children>
                 </HBox>
 
@@ -39,7 +39,7 @@
                     <children>
                         <Label text="Buscar" styleClass="subtitulo"/>
                         <TextField fx:id="txtBuscar"
-                                   promptText="Código (AUD-0001), tipo, entidad o estado…"
+                                   promptText="Código (AUD-0001) o artista…"
                                    HBox.hgrow="ALWAYS"/>
                     </children>
                 </HBox>

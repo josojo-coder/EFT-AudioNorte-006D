@@ -296,6 +296,22 @@ class PruebasModeloTest {
         assertThrows(ValidacionException.class, () -> repository.actualizar(finalizada));
     }
 
+    @Test
+    void gestionaColeccionTipadaDeSolicitudesEnElModeloArtista() {
+        Artista artista = artistaDemo();
+        Grabacion grabacion = new Grabacion(1, "AUD-0200", "EP", 2,
+                artista, 10, Grabacion.ESTEREO);
+        Mezcla mezcla = new Mezcla(2, "AUD-0201", "Single", 1,
+                artista, Mezcla.VOZ, Mezcla.DIGITAL);
+
+        assertEquals(2, artista.getOrdenes().size());
+        assertEquals(5_000.0, artista.calcularTotalOrdenes());
+        assertTrue(artista.eliminarOrden(grabacion.getCodigo()));
+        assertFalse(artista.eliminarOrden("AUD-9999"));
+        assertEquals(1, artista.getOrdenes().size());
+        assertEquals(mezcla.calcularValor(), artista.calcularTotalOrdenes());
+    }
+
     private static Artista artistaDemo() {
         return new Artista(1, "ENT-0001", "Luz Austral",
                 "luz.austral@correo-ficticio.cl");
